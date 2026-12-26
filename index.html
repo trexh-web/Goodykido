@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com">
+<link rel="preconnect" href="https://img.youtube.com" crossorigin>
+<link rel="dns-prefetch" href="https://i.ytimg.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0EA5E9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Goodykido">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<title>Goodykido - عالم الكرتون الآمن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Bubblegum+Sans&family=Cairo:wght@700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>body{font-family:"Baloo Bhaijaan 2",Cairo,Noto Naskh Arabic,Tahoma,sans-serif;color:#1e293b;overflow-x:hidden;user-select:none;min-height:100vh;position:relative;transition:background .6s ease}body.theme-boys{background:linear-gradient(180deg,#38bdf8,#bae6fd,#e0f2fe)}body.theme-girls{background:linear-gradient(180deg,#f472b6,#fbcfe8,#fce7f3)}.cartoon-box{border:4px solid #1E293B;box-shadow:0 6px #1e293b;transition:all .15s cubic-bezier(.34,1.56,.64,1)}.cartoon-btn{border:3.5px solid #1E293B;box-shadow:0 5px #1e293b;transition:all .15s cubic-bezier(.34,1.56,.64,1)}.cartoon-btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 8px #1e293b}.cartoon-btn:active{transform:translateY(4px) scale(.98);box-shadow:0 1px #1e293b}.cartoon-text-outline{font-family:Fredoka,Bubblegum Sans,sans-serif;-webkit-text-stroke:2.5px #1E293B;paint-order:stroke fill;text-shadow:0 4px 0 #1E293B}.cartoon-badge-num{font-family:Bubblegum Sans,Fredoka,sans-serif;-webkit-text-stroke:2.5px #1E293B;paint-order:stroke fill;text-shadow:0 3px 0 #1E293B}@keyframes driftCloudSlow{0%{transform:translate(-160px)}to{transform:translate(calc(100vw + 180px))}}@keyframes floatCharA{0%,to{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}@keyframes floatCharB{0%,to{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-16px) rotate(-2deg)}}.float-char-1{animation:floatCharA 4.5s ease-in-out infinite}.float-char-2{animation:floatCharB 5.2s ease-in-out infinite}.float-char-3{animation:floatCharA 4.8s ease-in-out infinite .7s}.float-char-4{animation:floatCharB 5.5s ease-in-out infinite 1.2s}.interactive-char{pointer-events:auto;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}.interactive-char:hover{transform:scale(1.08) translateY(-6px)}@keyframes sparklePop{0%{transform:scale(1)}40%{transform:scale(1.22) rotate(6deg)}to{transform:scale(1) rotate(0)}}.char-sparkle-pop{animation:sparklePop .5s ease-out}.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}body.theme-boys{background:linear-gradient(180deg,#0ea5e9,#38bdf8 28%,#bae6fd 65%,#e0f2fe)}body.theme-girls{background:linear-gradient(180deg,#ec4899,#f472b6 22%,#fbcfe8 60%,#fdf2f8)}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55}body.theme-boys:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpolygon points='20,10 22.5,17 30,17.5 24,22 26,29.5 20,25 14,29.5 16,22 10,17.5 17.5,17' fill='white' fill-opacity='.45'/%3E%3Ccircle cx='68' cy='64' r='3' fill='white' fill-opacity='.5'/%3E%3C/svg%3E")}body.theme-girls:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M22 34 C22 34 12 27 12 21 C12 17 15 15 18 15 C20 15 22 17 22 17 C22 17 24 15 26 15 C29 15 32 17 32 21 C32 27 22 34 22 34 Z' fill='white' fill-opacity='.5'/%3E%3Ccircle cx='68' cy='64' r='3' fill='white' fill-opacity='.55'/%3E%3C/svg%3E")}body.theme-girls .boys-only,body.theme-boys .girls-only{display:none!important}.video-card{border:4px solid #1E293B;box-shadow:0 6px #1e293b;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}.video-card:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 11px #1e293b}body.theme-girls .video-card{box-shadow:0 6px #be185d}body.theme-girls .video-card:hover{box-shadow:0 11px #be185d}body.theme-boys .video-card{box-shadow:0 6px #1d4ed8}body.theme-boys .video-card:hover{box-shadow:0 11px #1d4ed8}.char-label{position:absolute;left:50%;bottom:-8px;transform:translate(-50%);white-space:nowrap;background:#fff;color:#1e293b;border:3px solid #1E293B;border-radius:999px;padding:1px 10px;font-weight:900;font-size:11px;box-shadow:0 3px #1e293b}@media(min-width:640px){.char-label{font-size:13px;padding:2px 12px}}@keyframes blinkEyes{0%,90%,to{transform:scaleY(1)}94%{transform:scaleY(.08)}}.blink{transform-box:fill-box;transform-origin:center;animation:blinkEyes 4.5s infinite}@keyframes twinkleStar{0%,to{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}.twinkle{transform-box:fill-box;transform-origin:center;animation:twinkleStar 2.6s ease-in-out infinite}@keyframes spinSlow{to{transform:rotate(360deg)}}.spin-slow{animation:spinSlow 24s linear infinite}@keyframes flapWings{0%,to{transform:scaleX(1)}50%{transform:scaleX(.78)}}.flap{transform-origin:90px 120px;animation:flapWings 1.1s ease-in-out infinite}@keyframes flameFlicker{0%,to{transform:scaleY(1)}50%{transform:scaleY(1.25)}}.flame{transform-box:fill-box;transform-origin:top center;animation:flameFlicker .35s ease-in-out infinite}@keyframes floatUp{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.9}to{transform:translateY(-85vh) scale(1.15);opacity:0}}.float-up{animation:floatUp 10s ease-in infinite}@keyframes groupIn{0%{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}#boys-characters-group:not(.hidden),#girls-characters-group:not(.hidden){animation:groupIn .55s ease-out}@media(prefers-reduced-motion:reduce){.blink,.twinkle,.spin-slow,.flap,.flame,.float-up,.float-char-1,.float-char-2,.float-char-3,.float-char-4{animation:none!important}}@media(max-width:640px){.twinkle,.spin-slow,.float-up,.blink{animation:none!important}#cartoon-sky-backdrop .drop-shadow-xl,#cartoon-sky-backdrop .drop-shadow-lg{filter:none!important}}</style>
+<style>#public-channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:.75rem}@media(min-width:640px){#public-channels{grid-template-columns:repeat(3,minmax(0,1fr))}}#public-channels [data-ch]{width:100%;min-width:0}#public-channels [data-ch=""]{grid-row:1;grid-column:-2}#public-channels img{flex-shrink:0}#public-channels span{flex:1;min-width:0;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:left}html[dir=rtl] #public-channels span{text-align:right}</style>
+<style>#gk-box.gk-full{position:fixed!important;inset:0;z-index:60;width:100%;height:100%;max-width:none;aspect-ratio:auto;border:0;border-radius:0}#gk-box:fullscreen{width:100%;height:100%;max-width:none;aspect-ratio:auto;border:0;border-radius:0}</style>
+<link rel="stylesheet" href="/styles.css">
+<style>.gk-watching #cartoon-sky-backdrop *{animation-play-state:paused!important}.gk-lite *,.gk-lite *:before,.gk-lite *:after{animation:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.gk-lite #cartoon-sky-backdrop *{filter:none!important}</style>
+<script>(/SmartTV|SMART-TV|Tizen|Web0S|webOS|HbbTV|BRAVIA|AFT[A-Z]|Android TV/i.test(navigator.userAgent)||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2)&&document.documentElement.classList.add("gk-lite");</script>
+</head>
+<body class="theme-boys">
+<div id="cartoon-sky-backdrop" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="boys-only absolute inset-0">
+<svg class="absolute top-14 right-[16%] w-16 h-16 sm:w-24 sm:h-24" viewBox="0 0 100 100">
+<g class="spin-slow" style="transform-origin:50px 50px">
+<g stroke="#1E293B" stroke-width="4" stroke-linecap="round" fill="#FDE047">
+<line x1="50" y1="4" x2="50" y2="16"/><line x1="50" y1="84" x2="50" y2="96"/>
+<line x1="4" y1="50" x2="16" y2="50"/><line x1="84" y1="50" x2="96" y2="50"/>
+<line x1="17" y1="17" x2="25" y2="25"/><line x1="75" y1="75" x2="83" y2="83"/>
+<line x1="83" y1="17" x2="75" y2="25"/><line x1="25" y1="75" x2="17" y2="83"/>
+</g>
+</g>
+<circle cx="50" cy="50" r="26" fill="#FDE047" stroke="#1E293B" stroke-width="4"/>
+<g class="blink"><circle cx="41" cy="46" r="3.5" fill="#1E293B"/><circle cx="59" cy="46" r="3.5" fill="#1E293B"/></g>
+<path d="M 40 58 Q 50 68 60 58" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="35" cy="56" r="4" fill="#FB923C" opacity=".6"/><circle cx="65" cy="56" r="4" fill="#FB923C" opacity=".6"/>
+</svg>
+<svg class="twinkle absolute top-[30%] left-[12%] w-5 h-5" viewBox="0 0 20 20"><polygon points="10,0 12.5,7.5 20,10 12.5,12.5 10,20 7.5,12.5 0,10 7.5,7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<svg class="twinkle absolute top-[22%] left-[36%] w-4 h-4" style="animation-delay:.8s" viewBox="0 0 20 20"><polygon points="10,0 12.5,7.5 20,10 12.5,12.5 10,20 7.5,12.5 0,10 7.5,7.5" fill="#FDE047" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<svg class="twinkle absolute top-[38%] right-[30%] w-5 h-5" style="animation-delay:1.4s" viewBox="0 0 20 20"><polygon points="10,0 12.5,7.5 20,10 12.5,12.5 10,20 7.5,12.5 0,10 7.5,7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<svg class="twinkle absolute top-[55%] left-[30%] w-4 h-4" style="animation-delay:2s" viewBox="0 0 20 20"><polygon points="10,0 12.5,7.5 20,10 12.5,12.5 10,20 7.5,12.5 0,10 7.5,7.5" fill="#FDE047" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<svg class="float-char-2 absolute top-[48%] right-[14%] w-14 h-14 sm:w-20 sm:h-20 opacity-90" viewBox="0 0 100 100">
+<ellipse cx="50" cy="52" rx="46" ry="12" transform="rotate(-18 50 52)" fill="none" stroke="#1E293B" stroke-width="10"/>
+<ellipse cx="50" cy="52" rx="46" ry="12" transform="rotate(-18 50 52)" fill="none" stroke="#FDE047" stroke-width="5"/>
+<circle cx="50" cy="50" r="24" fill="#FB923C" stroke="#1E293B" stroke-width="4"/>
+<path d="M 30 44 Q 50 36 70 44" fill="none" stroke="#FDBA74" stroke-width="4" stroke-linecap="round"/>
+<path d="M 62 56 Q 78 66 88 62" fill="none" stroke="#1E293B" stroke-width="10" stroke-linecap="round"/>
+<path d="M 62 56 Q 78 66 88 62" fill="none" stroke="#FDE047" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<svg class="absolute left-0 w-full h-32 sm:h-48 bottom-[56px] sm:bottom-[88px]" preserveAspectRatio="none" viewBox="0 0 1440 200">
+<path d="M0,200 L0,120 L130,40 L230,110 L340,20 L470,120 L580,60 L720,130 L860,30 L990,120 L1100,50 L1230,125 L1340,60 L1440,110 L1440,200 Z" fill="#93C5FD" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+<path d="M340,20 L300,52 L330,48 L345,62 L360,46 L384,54 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+<path d="M860,30 L825,58 L850,54 L864,66 L880,52 L900,58 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+</svg>
+</div>
+<div class="girls-only absolute inset-0">
+<svg class="absolute top-14 left-1/2 -translate-x-1/2 w-[22rem] sm:w-[34rem] opacity-90" viewBox="0 0 300 160">
+<g fill="none" stroke-linecap="butt">
+<path d="M 20 150 A 130 130 0 0 1 280 150" stroke="#1E293B" stroke-width="82" opacity="0"/>
+<path d="M 20 150 A 130 130 0 0 1 280 150" stroke="#EF4444" stroke-width="12"/>
+<path d="M 32 150 A 118 118 0 0 1 268 150" stroke="#FB923C" stroke-width="12"/>
+<path d="M 44 150 A 106 106 0 0 1 256 150" stroke="#FACC15" stroke-width="12"/>
+<path d="M 56 150 A 94 94 0 0 1 244 150" stroke="#4ADE80" stroke-width="12"/>
+<path d="M 68 150 A 82 82 0 0 1 232 150" stroke="#38BDF8" stroke-width="12"/>
+<path d="M 80 150 A 70 70 0 0 1 220 150" stroke="#A855F7" stroke-width="12"/>
+</g>
+<path d="M 14 151 A 136 136 0 0 1 286 151" fill="none" stroke="#1E293B" stroke-width="3"/>
+<path d="M 86 151 A 64 64 0 0 1 214 151" fill="none" stroke="#1E293B" stroke-width="3"/>
+<g fill="#FFFFFF" stroke="#1E293B" stroke-width="4" stroke-linejoin="round">
+<path d="M 4 152 Q 0 132 20 134 Q 26 116 46 124 Q 62 118 70 136 Q 88 140 84 154 Z"/>
+<path d="M 216 154 Q 212 140 230 136 Q 238 118 256 124 Q 274 116 282 134 Q 300 132 296 152 Z"/>
+</g>
+</svg>
+<span class="float-up absolute bottom-10 left-[8%] text-2xl" style="animation-duration:9s">💖</span>
+<span class="float-up absolute bottom-10 left-[22%] text-xl" style="animation-duration:11s;animation-delay:2s">💗</span>
+<span class="float-up absolute bottom-10 left-[40%] text-2xl" style="animation-duration:10s;animation-delay:4s">💕</span>
+<span class="float-up absolute bottom-10 left-[58%] text-xl" style="animation-duration:12s;animation-delay:1s">💖</span>
+<span class="float-up absolute bottom-10 left-[74%] text-2xl" style="animation-duration:9.5s;animation-delay:3s">💗</span>
+<span class="float-up absolute bottom-10 left-[90%] text-xl" style="animation-duration:11s;animation-delay:5s">💕</span>
+<span class="twinkle absolute top-[30%] left-[14%] text-xl">✨</span>
+<span class="twinkle absolute top-[24%] right-[18%] text-2xl" style="animation-delay:1s">✨</span>
+<span class="twinkle absolute top-[52%] left-[32%] text-lg" style="animation-delay:1.8s">⭐</span>
+<span class="twinkle absolute top-[44%] right-[28%] text-lg" style="animation-delay:.5s">✨</span>
+<svg class="absolute left-1/2 -translate-x-1/2 w-60 sm:w-96 bottom-[52px] sm:bottom-[82px]" viewBox="0 0 300 150">
+<g stroke="#1E293B" stroke-width="4" stroke-linejoin="round">
+<rect x="20" y="70" width="40" height="80" fill="#E9D5FF"/>
+<polygon points="14,70 40,20 66,70" fill="#F472B6"/>
+<rect x="240" y="70" width="40" height="80" fill="#E9D5FF"/>
+<polygon points="234,70 260,20 286,70" fill="#F472B6"/>
+<rect x="100" y="52" width="100" height="98" fill="#F5D0FE"/>
+<rect x="120" y="30" width="60" height="30" fill="#E9D5FF"/>
+<polygon points="112,30 150,-6 188,30" fill="#C084FC"/>
+<path d="M 132 150 L 132 112 Q 150 90 168 112 L 168 150 Z" fill="#A855F7"/>
+<rect x="32" y="92" width="16" height="22" rx="8" fill="#FDE047"/>
+<rect x="252" y="92" width="16" height="22" rx="8" fill="#FDE047"/>
+<circle cx="150" cy="76" r="9" fill="#FDE047"/>
+<line x1="40" y1="20" x2="40" y2="4" stroke-linecap="round"/>
+<line x1="260" y1="20" x2="260" y2="4" stroke-linecap="round"/>
+<line x1="150" y1="-6" x2="150" y2="-18" stroke-linecap="round"/>
+</g>
+<polygon points="40,4 56,10 40,16" fill="#EF4444" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="260,4 276,10 260,16" fill="#FACC15" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+</svg>
+</div>
+<svg class="absolute top-12 left-0 w-36 h-20 opacity-90" style="animation: driftCloudSlow 38s linear infinite;" viewBox="0 0 180 100">
+<path d="M 35 75 Q 15 75 15 58 Q 15 42 32 40 Q 42 18 70 20 Q 96 14 112 34 Q 138 32 146 52 Q 155 75 130 75 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+</svg>
+<svg class="absolute top-36 left-0 w-44 h-24 opacity-85" style="animation: driftCloudSlow 46s linear infinite 12s;" viewBox="0 0 180 100">
+<path d="M 35 75 Q 15 75 15 58 Q 15 42 32 40 Q 42 18 70 20 Q 96 14 112 34 Q 138 32 146 52 Q 155 75 130 75 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+</svg>
+<div id="boys-characters-group" class="w-full h-full relative">
+<div onclick="popCharacter(this, '⚡ كابتن بولت يحميك!')" title="كابتن بولت" class="interactive-char float-char-1 absolute top-24 left-[1%] sm:left-[3%] w-36 h-44 sm:w-48 sm:h-56 drop-shadow-xl opacity-95">
+<svg viewBox="0 0 180 210" class="w-full h-full overflow-visible">
+<path d="M 52 118 Q 14 160 26 202 L 154 202 Q 166 160 128 118 Z" fill="#DC2626" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+<rect x="62" y="184" width="22" height="20" rx="6" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/>
+<rect x="96" y="184" width="22" height="20" rx="6" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/>
+<line x1="62" y1="134" x2="36" y2="152" stroke="#1E293B" stroke-width="20" stroke-linecap="round"/>
+<line x1="62" y1="134" x2="36" y2="152" stroke="#2563EB" stroke-width="12" stroke-linecap="round"/>
+<line x1="118" y1="134" x2="148" y2="112" stroke="#1E293B" stroke-width="20" stroke-linecap="round"/>
+<line x1="118" y1="134" x2="148" y2="112" stroke="#2563EB" stroke-width="12" stroke-linecap="round"/>
+<circle cx="33" cy="155" r="9" fill="#FCD9B0" stroke="#1E293B" stroke-width="3.5"/>
+<circle cx="152" cy="108" r="9" fill="#FCD9B0" stroke="#1E293B" stroke-width="3.5"/>
+<path d="M 58 120 L 122 120 L 128 190 L 52 190 Z" fill="#2563EB" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+<rect x="52" y="174" width="76" height="9" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>
+<circle cx="90" cy="148" r="15" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/>
+<polygon points="94,136 82,150 90,150 86,161 99,145 91,145" fill="#DC2626" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="90" cy="80" r="40" fill="#FCD9B0" stroke="#1E293B" stroke-width="4"/>
+<path d="M 50 74 C 48 38 80 26 98 32 C 126 28 134 52 130 74 C 118 56 68 54 50 74 Z" fill="#7C2D12" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+<path d="M 50 80 Q 90 64 130 80 L 126 100 Q 90 88 54 100 Z" fill="#1D4ED8" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+<g class="blink"><ellipse cx="72" cy="88" rx="9" ry="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/><circle cx="73" cy="89" r="4.5" fill="#1E293B"/><ellipse cx="108" cy="88" rx="9" ry="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/><circle cx="107" cy="89" r="4.5" fill="#1E293B"/></g>
+<path d="M 76 110 Q 90 122 104 110" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
+<span class="char-label">كابتن بولت</span>
+</div>
+<div onclick="popCharacter(this, '🤖 بيب بوب! الروبوت يرحب بك')" title="روبوت بيب" class="interactive-char float-char-2 absolute top-24 right-[1%] sm:right-[3%] w-36 h-44 sm:w-48 sm:h-56 drop-shadow-xl opacity-95">
+<svg viewBox="0 0 160 190" class="w-full h-full overflow-visible">
+<line x1="80" y1="22" x2="80" y2="40" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+<circle cx="80" cy="16" r="8" fill="#EF4444" stroke="#1E293B" stroke-width="3.5" class="twinkle"/>
+<rect x="16" y="64" width="16" height="28" rx="5" fill="#F59E0B" stroke="#1E293B" stroke-width="3.5"/>
+<rect x="128" y="64" width="16" height="28" rx="5" fill="#F59E0B" stroke="#1E293B" stroke-width="3.5"/>
+<line x1="46" y1="132" x2="20" y2="152" stroke="#1E293B" stroke-width="16" stroke-linecap="round"/>
+<line x1="46" y1="132" x2="20" y2="152" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+<line x1="114" y1="132" x2="140" y2="112" stroke="#1E293B" stroke-width="16" stroke-linecap="round"/>
+<line x1="114" y1="132" x2="140" y2="112" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+<circle cx="17" cy="155" r="9" fill="#EF4444" stroke="#1E293B" stroke-width="3.5"/>
+<circle cx="143" cy="108" r="9" fill="#EF4444" stroke="#1E293B" stroke-width="3.5"/>
+<rect x="48" y="170" width="26" height="14" rx="7" fill="#64748B" stroke="#1E293B" stroke-width="3.5"/>
+<rect x="86" y="170" width="26" height="14" rx="7" fill="#64748B" stroke="#1E293B" stroke-width="3.5"/>
+<rect x="40" y="118" width="80" height="56" rx="16" fill="#F59E0B" stroke="#1E293B" stroke-width="4"/>
+<rect x="58" y="130" width="44" height="28" rx="8" fill="#FEF3C7" stroke="#1E293B" stroke-width="3"/>
+<circle cx="70" cy="144" r="5" fill="#EF4444"/><circle cx="82" cy="144" r="5" fill="#4ADE80"/><circle cx="94" cy="144" r="5" fill="#38BDF8"/>
+<rect x="28" y="38" width="104" height="80" rx="24" fill="#CBD5E1" stroke="#1E293B" stroke-width="4"/>
+<rect x="40" y="52" width="80" height="48" rx="18" fill="#1E293B"/>
+<g class="blink"><circle cx="62" cy="70" r="9" fill="#22D3EE"/><circle cx="98" cy="70" r="9" fill="#22D3EE"/><circle cx="65" cy="67" r="3" fill="#FFFFFF"/><circle cx="101" cy="67" r="3" fill="#FFFFFF"/></g>
+<path d="M 66 86 Q 80 96 94 86" fill="none" stroke="#22D3EE" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<span class="char-label">الروبوت بيب</span>
+</div>
+<div onclick="popCharacter(this, '🦖 ريكسي الديناصور اللطيف يزأر بمرح!')" title="ريكسي" class="interactive-char float-char-3 absolute bottom-20 left-[1%] sm:left-[4%] w-36 h-36 sm:w-48 sm:h-48 drop-shadow-xl opacity-95">
+<svg viewBox="0 0 180 180" class="w-full h-full overflow-visible">
+<path d="M 44 140 Q 8 140 10 108 Q 12 96 24 104 Q 28 124 52 124 Z" fill="#22C55E" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="50,100 54,78 68,96" fill="#FB923C" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="38,116 36,94 54,106" fill="#FB923C" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="68" cy="164" rx="20" ry="11" fill="#16A34A" stroke="#1E293B" stroke-width="3.5"/>
+<ellipse cx="116" cy="164" rx="20" ry="11" fill="#16A34A" stroke="#1E293B" stroke-width="3.5"/>
+<ellipse cx="92" cy="130" rx="52" ry="38" fill="#22C55E" stroke="#1E293B" stroke-width="4"/>
+<ellipse cx="100" cy="140" rx="32" ry="26" fill="#BBF7D0"/>
+<path d="M 132 118 Q 150 126 146 138" fill="none" stroke="#1E293B" stroke-width="12" stroke-linecap="round"/>
+<path d="M 132 118 Q 150 126 146 138" fill="none" stroke="#22C55E" stroke-width="6" stroke-linecap="round"/>
+<polygon points="76,34 86,12 98,32" fill="#FB923C" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="98,30 110,8 122,30" fill="#FB923C" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="120,34 132,14 142,38" fill="#FB923C" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="106" cy="66" rx="46" ry="38" fill="#22C55E" stroke="#1E293B" stroke-width="4"/>
+<g class="blink"><ellipse cx="90" cy="56" rx="10" ry="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/><circle cx="92" cy="58" r="5" fill="#1E293B"/><ellipse cx="124" cy="56" rx="10" ry="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/><circle cx="122" cy="58" r="5" fill="#1E293B"/></g>
+<circle cx="98" cy="72" r="2.5" fill="#15803D"/><circle cx="114" cy="72" r="2.5" fill="#15803D"/>
+<path d="M 84 80 Q 106 100 130 80" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="82" cy="72" r="5" fill="#F472B6" opacity=".6"/><circle cx="134" cy="72" r="5" fill="#F472B6" opacity=".6"/>
+</svg>
+<span class="char-label">ريكسي</span>
+</div>
+<div onclick="popCharacter(this, '🚀 ماكس رائد الفضاء ينطلق للنجوم!')" title="رائد الفضاء ماكس" class="interactive-char float-char-4 absolute bottom-20 right-[1%] sm:right-[4%] w-32 h-40 sm:w-44 sm:h-52 drop-shadow-xl opacity-95">
+<svg viewBox="0 0 160 190" class="w-full h-full overflow-visible">
+<rect x="30" y="102" width="30" height="56" rx="10" fill="#94A3B8" stroke="#1E293B" stroke-width="3.5"/>
+<rect x="100" y="102" width="30" height="56" rx="10" fill="#94A3B8" stroke="#1E293B" stroke-width="3.5"/>
+<rect x="48" y="166" width="26" height="18" rx="7" fill="#EF4444" stroke="#1E293B" stroke-width="3.5"/>
+<rect x="86" y="166" width="26" height="18" rx="7" fill="#EF4444" stroke="#1E293B" stroke-width="3.5"/>
+<line x1="52" y1="124" x2="30" y2="146" stroke="#1E293B" stroke-width="20" stroke-linecap="round"/>
+<line x1="52" y1="124" x2="30" y2="146" stroke="#F8FAFC" stroke-width="12" stroke-linecap="round"/>
+<line x1="108" y1="124" x2="132" y2="102" stroke="#1E293B" stroke-width="20" stroke-linecap="round"/>
+<line x1="108" y1="124" x2="132" y2="102" stroke="#F8FAFC" stroke-width="12" stroke-linecap="round"/>
+<circle cx="27" cy="149" r="9" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/>
+<circle cx="135" cy="98" r="9" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/>
+<path d="M 48 112 L 112 112 L 120 172 L 40 172 Z" fill="#F8FAFC" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+<rect x="62" y="124" width="36" height="22" rx="6" fill="#E2E8F0" stroke="#1E293B" stroke-width="3"/>
+<circle cx="72" cy="135" r="4" fill="#EF4444"/><circle cx="82" cy="135" r="4" fill="#FACC15"/><circle cx="92" cy="135" r="4" fill="#38BDF8"/>
+<line x1="106" y1="30" x2="118" y2="12" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+<circle cx="120" cy="10" r="6" fill="#EF4444" stroke="#1E293B" stroke-width="3" class="twinkle"/>
+<circle cx="80" cy="66" r="48" fill="#F1F5F9" stroke="#1E293B" stroke-width="4"/>
+<ellipse cx="80" cy="68" rx="37" ry="33" fill="#1E3A8A" stroke="#1E293B" stroke-width="3.5"/>
+<circle cx="80" cy="72" r="25" fill="#FCD9B0"/>
+<g class="blink"><circle cx="71" cy="70" r="4" fill="#1E293B"/><circle cx="89" cy="70" r="4" fill="#1E293B"/></g>
+<path d="M 71 82 Q 80 90 89 82" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+<circle cx="65" cy="80" r="4" fill="#FB7185" opacity=".6"/><circle cx="95" cy="80" r="4" fill="#FB7185" opacity=".6"/>
+<path d="M 54 50 Q 62 38 78 36" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+</svg>
+<span class="char-label">رائد الفضاء ماكس</span>
+</div>
+<div onclick="popCharacter(this, '🚀 3، 2، 1... انطلاق!')" title="صاروخ" class="interactive-char float-char-1 absolute top-40 left-[44%] w-16 h-20 sm:w-20 sm:h-24 drop-shadow-lg opacity-90">
+<svg viewBox="0 0 80 100" class="w-full h-full overflow-visible">
+<path d="M 30 72 L 40 98 L 50 72 Z" fill="#FB923C" stroke="#1E293B" stroke-width="3" stroke-linejoin="round" class="flame"/>
+<path d="M 22 58 L 6 80 L 22 72 Z" fill="#EF4444" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M 58 58 L 74 80 L 58 72 Z" fill="#EF4444" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M 40 4 C 62 20 64 52 58 74 L 22 74 C 16 52 18 20 40 4 Z" fill="#F8FAFC" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+<path d="M 40 4 C 52 12 58 22 60 32 L 20 32 C 22 22 28 12 40 4 Z" fill="#EF4444" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="40" cy="50" r="11" fill="#38BDF8" stroke="#1E293B" stroke-width="3.5"/>
+<circle cx="36" cy="46" r="3" fill="#FFFFFF" opacity=".8"/>
+</svg>
+</div>
+</div>
+<div id="girls-characters-group" class="hidden w-full h-full relative">
+<div onclick="popCharacter(this, '👑 الأميرة لونا ترحب بك في القصر!')" title="الأميرة لونا" class="interactive-char float-char-1 absolute top-24 left-[1%] sm:left-[3%] w-36 h-44 sm:w-48 sm:h-56 drop-shadow-xl opacity-95">
+<svg viewBox="0 0 180 210" class="w-full h-full overflow-visible">
+<path d="M 50 84 C 24 120 30 176 52 196 L 128 196 C 150 176 156 120 130 84 Z" fill="#A855F7" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+<path d="M 62 124 L 118 124 L 156 200 L 24 200 Z" fill="#F472B6" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+<path d="M 31 186 L 149 186 L 156 200 L 24 200 Z" fill="#FBCFE8" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 66 124 L 114 124 L 110 152 L 70 152 Z" fill="#EC4899" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="90" cy="138" r="7" fill="#FDE047" stroke="#1E293B" stroke-width="3"/>
+<line x1="66" y1="132" x2="44" y2="160" stroke="#1E293B" stroke-width="18" stroke-linecap="round"/>
+<line x1="66" y1="132" x2="44" y2="160" stroke="#FDE0C5" stroke-width="10" stroke-linecap="round"/>
+<line x1="114" y1="132" x2="140" y2="108" stroke="#1E293B" stroke-width="18" stroke-linecap="round"/>
+<line x1="114" y1="132" x2="140" y2="108" stroke="#FDE0C5" stroke-width="10" stroke-linecap="round"/>
+<circle cx="66" cy="130" r="10" fill="#FBCFE8" stroke="#1E293B" stroke-width="3.5"/>
+<circle cx="114" cy="130" r="10" fill="#FBCFE8" stroke="#1E293B" stroke-width="3.5"/>
+<polygon points="144,72 148,84 160,86 151,94 154,106 144,99 134,106 137,94 128,86 140,84" fill="#FDE047" stroke="#1E293B" stroke-width="3" stroke-linejoin="round" class="twinkle"/>
+<circle cx="90" cy="82" r="38" fill="#FDE0C5" stroke="#1E293B" stroke-width="4"/>
+<path d="M 50 82 C 48 44 72 34 92 38 C 112 34 134 46 130 82 C 120 64 100 58 90 62 C 80 54 60 64 50 82 Z" fill="#A855F7" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+<path d="M 68 42 L 72 22 L 82 34 L 90 18 L 98 34 L 108 22 L 112 42 Z" fill="#FACC15" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="72" cy="21" r="3.5" fill="#EF4444" stroke="#1E293B" stroke-width="1.5"/><circle cx="90" cy="17" r="3.5" fill="#38BDF8" stroke="#1E293B" stroke-width="1.5"/><circle cx="108" cy="21" r="3.5" fill="#EF4444" stroke="#1E293B" stroke-width="1.5"/>
+<g class="blink">
+<ellipse cx="75" cy="86" rx="7.5" ry="9.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/><circle cx="76" cy="87" r="5.5" fill="#7C3AED"/><circle cx="78" cy="84" r="2.2" fill="#FFFFFF"/>
+<ellipse cx="105" cy="86" rx="7.5" ry="9.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/><circle cx="104" cy="87" r="5.5" fill="#7C3AED"/><circle cx="106" cy="84" r="2.2" fill="#FFFFFF"/>
+</g>
+<path d="M 66 78 L 62 74 M 69 76 L 67 71 M 114 78 L 118 74 M 111 76 L 113 71" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="64" cy="98" r="5" fill="#F472B6" opacity=".6"/><circle cx="116" cy="98" r="5" fill="#F472B6" opacity=".6"/>
+<path d="M 80 104 Q 90 114 100 104" fill="none" stroke="#EC4899" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
+<span class="char-label">الأميرة لونا</span>
+</div>
+<div onclick="popCharacter(this, '🧚 الجنية بيكسي ترش عليك الغبار السحري!')" title="الجنية بيكسي" class="interactive-char float-char-2 absolute top-24 right-[1%] sm:right-[3%] w-36 h-44 sm:w-48 sm:h-56 drop-shadow-xl opacity-95">
+<svg viewBox="0 0 180 210" class="w-full h-full overflow-visible">
+<g class="flap">
+<ellipse cx="50" cy="96" rx="30" ry="50" transform="rotate(-28 50 96)" fill="#BAE6FD" fill-opacity=".9" stroke="#1E293B" stroke-width="4"/>
+<ellipse cx="62" cy="140" rx="18" ry="28" transform="rotate(-18 62 140)" fill="#DDD6FE" fill-opacity=".9" stroke="#1E293B" stroke-width="4"/>
+<ellipse cx="130" cy="96" rx="30" ry="50" transform="rotate(28 130 96)" fill="#BAE6FD" fill-opacity=".9" stroke="#1E293B" stroke-width="4"/>
+<ellipse cx="118" cy="140" rx="18" ry="28" transform="rotate(18 118 140)" fill="#DDD6FE" fill-opacity=".9" stroke="#1E293B" stroke-width="4"/>
+</g>
+<line x1="80" y1="176" x2="78" y2="198" stroke="#1E293B" stroke-width="14" stroke-linecap="round"/>
+<line x1="80" y1="176" x2="78" y2="198" stroke="#FDE0C5" stroke-width="7" stroke-linecap="round"/>
+<line x1="100" y1="176" x2="102" y2="198" stroke="#1E293B" stroke-width="14" stroke-linecap="round"/>
+<line x1="100" y1="176" x2="102" y2="198" stroke="#FDE0C5" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="76" cy="202" rx="11" ry="6" fill="#F472B6" stroke="#1E293B" stroke-width="3"/>
+<ellipse cx="104" cy="202" rx="11" ry="6" fill="#F472B6" stroke="#1E293B" stroke-width="3"/>
+<line x1="110" y1="136" x2="138" y2="118" stroke="#1E293B" stroke-width="14" stroke-linecap="round"/>
+<line x1="110" y1="136" x2="138" y2="118" stroke="#FDE0C5" stroke-width="7" stroke-linecap="round"/>
+<line x1="140" y1="116" x2="156" y2="82" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+<line x1="140" y1="116" x2="156" y2="82" stroke="#FACC15" stroke-width="3" stroke-linecap="round"/>
+<polygon points="158,56 163,70 177,72 166,81 169,95 158,87 147,95 150,81 139,72 153,70" fill="#FDE047" stroke="#1E293B" stroke-width="3" stroke-linejoin="round" class="twinkle"/>
+<line x1="70" y1="136" x2="48" y2="156" stroke="#1E293B" stroke-width="14" stroke-linecap="round"/>
+<line x1="70" y1="136" x2="48" y2="156" stroke="#FDE0C5" stroke-width="7" stroke-linecap="round"/>
+<path d="M 68 126 L 112 126 L 126 180 L 54 180 Z" fill="#34D399" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="64" cy="180" rx="14" ry="10" fill="#6EE7B7" stroke="#1E293B" stroke-width="3"/>
+<ellipse cx="90" cy="184" rx="14" ry="10" fill="#6EE7B7" stroke="#1E293B" stroke-width="3"/>
+<ellipse cx="116" cy="180" rx="14" ry="10" fill="#6EE7B7" stroke="#1E293B" stroke-width="3"/>
+<circle cx="90" cy="46" r="17" fill="#FB923C" stroke="#1E293B" stroke-width="4"/>
+<circle cx="90" cy="86" r="35" fill="#FDE0C5" stroke="#1E293B" stroke-width="4"/>
+<path d="M 55 84 C 52 48 74 42 92 46 C 110 42 128 52 125 84 C 114 66 98 60 90 64 C 80 58 64 66 55 84 Z" fill="#FB923C" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="116" cy="54" r="8" fill="#F472B6" stroke="#1E293B" stroke-width="3"/><circle cx="116" cy="54" r="3" fill="#FDE047"/>
+<g class="blink">
+<ellipse cx="76" cy="88" rx="7" ry="9" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/><circle cx="77" cy="89" r="5" fill="#0D9488"/><circle cx="79" cy="86" r="2" fill="#FFFFFF"/>
+<ellipse cx="104" cy="88" rx="7" ry="9" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/><circle cx="103" cy="89" r="5" fill="#0D9488"/><circle cx="105" cy="86" r="2" fill="#FFFFFF"/>
+</g>
+<circle cx="66" cy="100" r="4.5" fill="#F472B6" opacity=".6"/><circle cx="114" cy="100" r="4.5" fill="#F472B6" opacity=".6"/>
+<path d="M 81 106 Q 90 115 99 106" fill="none" stroke="#EC4899" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
+<span class="char-label">الجنية بيكسي</span>
+</div>
+<div onclick="popCharacter(this, '🐱 ميو! القطة بيلا تريد اللعب معك!')" title="القطة بيلا" class="interactive-char float-char-3 absolute bottom-20 left-[1%] sm:left-[4%] w-36 h-40 sm:w-48 sm:h-52 drop-shadow-xl opacity-95">
+<svg viewBox="0 0 160 170" class="w-full h-full overflow-visible">
+<path d="M 108 150 Q 150 150 146 112 Q 144 100 134 106" fill="none" stroke="#1E293B" stroke-width="16" stroke-linecap="round"/>
+<path d="M 108 150 Q 150 150 146 112 Q 144 100 134 106" fill="none" stroke="#FDBA74" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="80" cy="148" rx="34" ry="20" fill="#FDBA74" stroke="#1E293B" stroke-width="4"/>
+<ellipse cx="62" cy="162" rx="12" ry="7" fill="#FFF7ED" stroke="#1E293B" stroke-width="3"/>
+<ellipse cx="98" cy="162" rx="12" ry="7" fill="#FFF7ED" stroke="#1E293B" stroke-width="3"/>
+<polygon points="34,66 30,18 70,44" fill="#FDBA74" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="42,58 40,32 60,46" fill="#F9A8D4"/>
+<polygon points="126,66 130,18 90,44" fill="#FDBA74" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="118,58 120,32 100,46" fill="#F9A8D4"/>
+<ellipse cx="80" cy="90" rx="52" ry="44" fill="#FDBA74" stroke="#1E293B" stroke-width="4"/>
+<path d="M 80 48 L 80 62 M 66 51 L 69 63 M 94 51 L 91 63" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="80" cy="108" rx="24" ry="17" fill="#FFF7ED"/>
+<g class="blink"><ellipse cx="58" cy="88" rx="8" ry="10" fill="#1E293B"/><circle cx="61" cy="84" r="3" fill="#FFFFFF"/><ellipse cx="102" cy="88" rx="8" ry="10" fill="#1E293B"/><circle cx="105" cy="84" r="3" fill="#FFFFFF"/></g>
+<polygon points="80,100 74,106 86,106" fill="#EC4899" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 68 114 Q 74 122 80 114 Q 86 122 92 114" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+<path d="M 36 100 L 14 94 M 36 108 L 14 110 M 124 100 L 146 94 M 124 108 L 146 110" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="46" cy="106" r="6" fill="#F472B6" opacity=".55"/><circle cx="114" cy="106" r="6" fill="#F472B6" opacity=".55"/>
+<path d="M 108 44 L 128 30 L 126 56 Z" fill="#2DD4BF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M 108 44 L 90 32 L 92 58 Z" fill="#2DD4BF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="108" cy="44" r="6" fill="#14B8A6" stroke="#1E293B" stroke-width="3"/>
+</svg>
+<span class="char-label">القطة بيلا</span>
+</div>
+<div onclick="popCharacter(this, '🦄 وحيد القرن قوس قزح يطير بالأحلام!')" title="وحيد القرن" class="interactive-char float-char-4 absolute bottom-20 right-[1%] sm:right-[4%] w-36 h-40 sm:w-48 sm:h-52 drop-shadow-xl opacity-95">
+<svg viewBox="0 0 160 180" class="w-full h-full overflow-visible">
+<circle cx="36" cy="100" r="15" fill="#EF4444" stroke="#1E293B" stroke-width="3.5"/>
+<circle cx="36" cy="72" r="15" fill="#FB923C" stroke="#1E293B" stroke-width="3.5"/>
+<circle cx="50" cy="48" r="15" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/>
+<circle cx="80" cy="40" r="15" fill="#4ADE80" stroke="#1E293B" stroke-width="3.5"/>
+<circle cx="110" cy="48" r="15" fill="#38BDF8" stroke="#1E293B" stroke-width="3.5"/>
+<circle cx="124" cy="72" r="15" fill="#A855F7" stroke="#1E293B" stroke-width="3.5"/>
+<circle cx="124" cy="100" r="15" fill="#F472B6" stroke="#1E293B" stroke-width="3.5"/>
+<ellipse cx="80" cy="162" rx="34" ry="16" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+<polygon points="80,4 69,48 91,48" fill="#FACC15" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M 73 36 L 87 31 M 71 44 L 89 38" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="58" cy="52" rx="10" ry="16" transform="rotate(-18 58 52)" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+<ellipse cx="102" cy="52" rx="10" ry="16" transform="rotate(18 102 52)" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+<ellipse cx="80" cy="98" rx="42" ry="40" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+<ellipse cx="80" cy="120" rx="26" ry="18" fill="#FBCFE8" stroke="#1E293B" stroke-width="3"/>
+<g class="blink">
+<ellipse cx="62" cy="92" rx="7" ry="9" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/><circle cx="63" cy="93" r="5" fill="#A855F7"/><circle cx="65" cy="90" r="2" fill="#FFFFFF"/>
+<ellipse cx="98" cy="92" rx="7" ry="9" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/><circle cx="97" cy="93" r="5" fill="#A855F7"/><circle cx="99" cy="90" r="2" fill="#FFFFFF"/>
+</g>
+<path d="M 55 84 L 51 80 M 105 84 L 109 80" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="72" cy="118" rx="2.5" ry="3.5" fill="#BE185D"/><ellipse cx="88" cy="118" rx="2.5" ry="3.5" fill="#BE185D"/>
+<path d="M 72 128 Q 80 135 88 128" fill="none" stroke="#EC4899" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="50" cy="108" r="5" fill="#F472B6" opacity=".55"/><circle cx="110" cy="108" r="5" fill="#F472B6" opacity=".55"/>
+</svg>
+<span class="char-label">وحيد القرن</span>
+</div>
+<div onclick="popCharacter(this, '🦋 فراشة الأحلام تطير حولك!')" title="فراشة" class="interactive-char float-char-1 absolute top-40 left-[44%] w-20 h-20 sm:w-24 sm:h-24 drop-shadow-lg opacity-90">
+<svg viewBox="0 0 80 80" class="w-full h-full overflow-visible">
+<g class="flap" style="transform-origin:40px 40px">
+<ellipse cx="22" cy="28" rx="18" ry="20" transform="rotate(-20 22 28)" fill="#F472B6" stroke="#1E293B" stroke-width="3.5"/>
+<ellipse cx="58" cy="28" rx="18" ry="20" transform="rotate(20 58 28)" fill="#F472B6" stroke="#1E293B" stroke-width="3.5"/>
+<ellipse cx="27" cy="54" rx="12" ry="13" transform="rotate(20 27 54)" fill="#C084FC" stroke="#1E293B" stroke-width="3.5"/>
+<ellipse cx="53" cy="54" rx="12" ry="13" transform="rotate(-20 53 54)" fill="#C084FC" stroke="#1E293B" stroke-width="3.5"/>
+<circle cx="20" cy="26" r="5" fill="#FFFFFF" opacity=".8"/><circle cx="60" cy="26" r="5" fill="#FFFFFF" opacity=".8"/>
+</g>
+<ellipse cx="40" cy="42" rx="4.5" ry="20" fill="#1E293B"/>
+<path d="M 38 24 Q 32 10 26 8 M 42 24 Q 48 10 54 8" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
+</div>
+</div>
+<svg class="absolute bottom-0 left-0 w-full h-28 sm:h-40" preserveAspectRatio="none" viewBox="0 0 1440 200">
+<path id="hill-back" d="M0,110 C320,30 580,170 940,80 C1180,20 1340,90 1440,70 L1440,200 L0,200 Z" fill="#86EFAC" stroke="#1E293B" stroke-width="4"/>
+<path id="hill-front" d="M0,145 C280,190 520,85 880,140 C1140,180 1310,110 1440,135 L1440,200 L0,200 Z" fill="#4ADE80" stroke="#1E293B" stroke-width="4"/>
+</svg>
+</div>
+<header class="relative z-30 pt-3 px-3 sm:px-6">
+<div class="max-w-7xl mx-auto bg-white/95 backdrop-blur-md rounded-3xl cartoon-box px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+<div onclick="resetFilters()" class="flex items-center gap-2.5 sm:gap-3.5 cursor-pointer group">
+<div class="bg-amber-100 border-3 border-inkDark rounded-2xl px-2.5 py-1 shadow-[0_4px_0_#1E293B] flex items-center gap-1 select-none" dir="ltr">
+<span class="cartoon-badge-num text-xl sm:text-3xl font-black text-sunYellow -rotate-12 inline-block">1</span>
+<span class="cartoon-badge-num text-xl sm:text-3xl font-black text-candyBlue rotate-6 inline-block">2</span>
+<span class="cartoon-badge-num text-xl sm:text-3xl font-black text-coralRed -rotate-6 inline-block">3</span>
+<span class="cartoon-badge-num text-xl sm:text-3xl font-black text-grassGreen rotate-12 inline-block">!</span>
+</div>
+<div class="flex flex-col">
+<h1 class="cartoon-text-outline text-xl sm:text-3xl font-black tracking-wide flex items-center leading-none" dir="ltr">
+<span class="text-candyBlue">G</span>
+<span class="text-sunYellow">o</span>
+<span class="text-grassGreen">o</span>
+<span class="text-orangePop">d</span>
+<span class="text-grapePurple">y</span>
+<span class="text-coralRed">k</span>
+<span class="text-candyBlue">i</span>
+<span class="text-sunYellow">d</span>
+<span class="text-grassGreen">o</span>
+</h1>
+<span id="brand-subtitle" class="bg-sunYellow text-inkDark text-[11px] sm:text-xs font-black px-2 py-0.5 rounded-full border-2 border-inkDark w-fit mt-1">
+جوديكيدو 🎈
+</span>
+</div>
+</div>
+<div class="flex items-center bg-slate-100 p-1.5 rounded-2xl border-3 border-inkDark shadow-[0_4px_0_#1E293B] gap-1.5">
+<button onclick="switchTheme('boys')" id="btn-theme-boys" class="px-3 sm:px-4 py-1.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1.5 transition bg-candyBlue text-white border-2 border-inkDark shadow-[0_2px_0_#1E293B]">
+<span>👦</span>
+<span id="label-theme-boys">أولاد</span>
+</button>
+<button onclick="switchTheme('girls')" id="btn-theme-girls" class="px-3 sm:px-4 py-1.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1.5 transition text-inkDark hover:bg-pink-100 border-2 border-transparent">
+<span>👧</span>
+<span id="label-theme-girls">بنات</span>
+</button>
+</div>
+<div class="flex items-center gap-2 sm:gap-2.5 relative">
+<div class="relative" id="lang-menu-container">
+<button onclick="toggleLangMenu(event)" id="planet-lang-btn" title="تغيير اللغة" class="cartoon-btn h-11 sm:h-12 px-2.5 sm:px-3 rounded-2xl bg-sky-300 hover:bg-sky-200 text-inkDark flex items-center gap-1.5 shrink-0">
+<svg viewBox="0 0 48 48" class="w-6 h-6 sm:w-7 sm:h-7 shrink-0 overflow-visible">
+<path d="M 6 31 C 2 26 10 17 24 13 C 38 9 46 13 43 19" fill="none" stroke="#FFD93D" stroke-width="5" stroke-linecap="round"/>
+<path d="M 6 31 C 2 26 10 17 24 13 C 38 9 46 13 43 19" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="24" cy="24" r="14" fill="#3B82F6" stroke="#1E293B" stroke-width="3.2"/>
+<path d="M 16 17 Q 21 15 23 20 Q 20 24 15 22 Z" fill="#4ADE80" stroke="#1E293B" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 27 23 Q 33 22 33 28 Q 28 32 25 27 Z" fill="#4ADE80" stroke="#1E293B" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 43 19 C 46 24 38 32 24 36 C 10 40 3 36 6 31" fill="none" stroke="#FFD93D" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M 43 19 C 46 24 38 32 24 36 C 10 40 3 36 6 31" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
+<span id="current-lang-badge" class="font-black text-xs uppercase bg-white px-1.5 py-0.5 rounded-lg border-2 border-inkDark">AR</span>
+</button>
+<div id="lang-dropdown-menu" class="hidden absolute top-full mt-3 end-0 w-48 bg-white rounded-3xl cartoon-box p-2 z-50 flex flex-col gap-1">
+<button onclick="selectUILanguage('ar')" data-lang="ar" class="lang-option w-full px-3 py-2 rounded-2xl font-black text-sm flex items-center justify-between hover:bg-sky-100"><span>🇸🇦 العربية</span><i class="ph-bold ph-check text-grassDark check-icon"></i></button>
+<button onclick="selectUILanguage('en')" data-lang="en" class="lang-option w-full px-3 py-2 rounded-2xl font-black text-sm flex items-center justify-between hover:bg-sky-100"><span>🇬🇧 English</span><i class="ph-bold ph-check text-grassDark check-icon hidden"></i></button>
+<button onclick="selectUILanguage('fr')" data-lang="fr" class="lang-option w-full px-3 py-2 rounded-2xl font-black text-sm flex items-center justify-between hover:bg-sky-100"><span>🇫🇷 Français</span><i class="ph-bold ph-check text-grassDark check-icon hidden"></i></button>
+<button onclick="selectUILanguage('tr')" data-lang="tr" class="lang-option w-full px-3 py-2 rounded-2xl font-black text-sm flex items-center justify-between hover:bg-sky-100"><span>🇹🇷 Türkçe</span><i class="ph-bold ph-check text-grassDark check-icon hidden"></i></button>
+<button onclick="selectUILanguage('es')" data-lang="es" class="lang-option w-full px-3 py-2 rounded-2xl font-black text-sm flex items-center justify-between hover:bg-sky-100"><span>🇪🇸 Español</span><i class="ph-bold ph-check text-grassDark check-icon hidden"></i></button>
+<button onclick="selectUILanguage('ckb')" data-lang="ckb" class="lang-option w-full px-3 py-2 rounded-2xl font-black text-sm flex items-center justify-between hover:bg-sky-100"><span>☀️ کوردی سۆرانی</span><i class="ph-bold ph-check text-grassDark check-icon hidden"></i></button>
+<div class="border-t-2 border-slate-200 my-0.5"></div>
+<button onclick="toggleShowAllLanguages()" id="show-all-langs-toggle" class="w-full px-3 py-1.5 rounded-xl font-black text-xs text-slate-600 hover:bg-amber-100 flex items-center justify-between">
+<span id="show-all-langs-label">كل اللغات معاً</span>
+<span id="show-all-langs-dot" class="w-3 h-3 rounded-full border-2 border-inkDark bg-white"></span>
+</button>
+</div>
+</div>
+<button onclick="openParentGate()" id="lock-btn" title="إضافة روابط وإدارة الأهل" class="cartoon-btn w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-sunYellow hover:bg-amber-300 text-inkDark flex items-center justify-center shrink-0">
+<i class="ph-fill ph-lock-key text-xl sm:text-2xl"></i>
+</button>
+</div>
+</div>
+</header>
+<section class="relative z-20 max-w-7xl mx-auto w-full px-3 sm:px-6 pt-5 pb-2">
+<div class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-3" id="category-bar">
+<button onclick="setCategory('all')" id="cat-all" data-active-bg="bg-candyBlue" class="cat-btn cartoon-btn shrink-0 px-5 py-2.5 rounded-2xl font-black text-base flex items-center gap-2 bg-candyBlue text-white">
+<i class="ph-fill ph-sparkle text-xl text-sunYellow"></i>
+<span id="cat-label-all">كل البرامج</span>
+</button>
+<button onclick="setCategory('songs')" id="cat-songs" data-active-bg="bg-coralRed" class="cat-btn cartoon-btn shrink-0 px-5 py-2.5 rounded-2xl font-black text-base flex items-center gap-2 bg-white text-inkDark">
+<i class="ph-fill ph-music-notes text-xl text-coralRed"></i>
+<span id="cat-label-songs">أناشيد وأغاني</span>
+</button>
+<button onclick="setCategory('cartoons')" id="cat-cartoons" data-active-bg="bg-grapePurple" class="cat-btn cartoon-btn shrink-0 px-5 py-2.5 rounded-2xl font-black text-base flex items-center gap-2 bg-white text-inkDark">
+<i class="ph-fill ph-television-simple text-xl text-grapePurple"></i>
+<span id="cat-label-cartoons">كرتون ومغامرات</span>
+</button>
+<button onclick="setCategory('learning')" id="cat-learning" data-active-bg="bg-grassGreen" class="cat-btn cartoon-btn shrink-0 px-5 py-2.5 rounded-2xl font-black text-base flex items-center gap-2 bg-white text-inkDark">
+<i class="ph-fill ph-rocket-launch text-xl text-grassDark"></i>
+<span id="cat-label-learning">تعليم وعلوم</span>
+</button>
+<button onclick="setCategory('stories')" id="cat-stories" data-active-bg="bg-orangePop" class="cat-btn cartoon-btn shrink-0 px-5 py-2.5 rounded-2xl font-black text-base flex items-center gap-2 bg-white text-inkDark">
+<i class="ph-fill ph-book-open-text text-xl text-orangePop"></i>
+<span id="cat-label-stories">قصص وحكايات</span>
+</button>
+</div>
+</section>
+<main class="relative z-20 flex-1 max-w-7xl mx-auto w-full px-3 sm:px-6 py-3">
+<div class="mb-5">
+<input type="search" id="site-search" oninput="onSiteSearch()" autocomplete="off" enterkeyhint="search" placeholder="🔍 ابحث عن فيديو أو قناة..." aria-label="ابحث عن فيديو أو قناة" class="w-full px-4 py-3 rounded-2xl border-3 border-inkDark font-black text-base bg-white">
+</div>
+<div id="gk-bar" data-user-content class="flex flex-wrap gap-2 mb-5"></div>
+<div id="gk-blocked" data-user-content class="hidden mb-5 bg-white rounded-3xl cartoon-box p-5"></div>
+<div id="recommended-section" class="hidden mb-8 bg-white/90 backdrop-blur-sm rounded-3xl cartoon-box p-5">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="text-2xl">✨</span>
+<h2 id="rec-section-title" class="text-xl sm:text-2xl font-black text-inkDark">مقترح لك بناءً على مشاهداتك</h2>
+</div>
+<span id="rec-badge" class="bg-grapePurple text-white font-black px-3 py-1 rounded-full text-xs border-2 border-inkDark">محرك الاقتراح الذكي</span>
+</div>
+<div id="recommended-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+</div>
+<section aria-label="القنوات العامة" class="mb-7 bg-white rounded-3xl cartoon-box p-5">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4"><h2 class="font-black text-xl">قنواتنا للجميع</h2><span class="text-xs font-bold bg-sky-100 rounded-full px-3 py-2">مكتبة عامة • قنوات المجتمع</span></div>
+<p id="library-status" role="status" aria-live="polite" class="font-bold text-sm mb-3">جارٍ تحميل المكتبة العامة…</p>
+<button id="library-retry" type="button" onclick="loadLibrary()" class="hidden underline font-bold mb-3">إعادة المحاولة</button>
+<div id="public-channels"></div>
+</section>
+<div id="grid-header-bar" class="hidden flex items-center justify-between mb-5 bg-white/90 px-5 py-3 rounded-2xl border-3 border-inkDark shadow-[0_4px_0_#1E293B]">
+<div class="flex items-center gap-2.5">
+<span class="text-2xl">🎬</span>
+<h2 id="grid-title-text" class="text-xl sm:text-2xl font-black text-inkDark">قائمة الفيديوهات المضافة</h2>
+</div>
+<span id="video-count-badge" class="bg-sunYellow text-inkDark font-black px-4 py-1 rounded-full text-sm border-2 border-inkDark">
+0 فيديو
+</span>
+</div>
+<div id="videos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+<div class="text-center my-6"><button id="load-more" type="button" onclick="loadMoreVideos()" class="hidden cartoon-btn bg-sunYellow px-6 py-3 rounded-2xl font-black">تحميل المزيد من الفيديوهات</button></div>
+<div id="empty-state" class="max-w-2xl mx-auto my-6 bg-white/95 backdrop-blur-sm rounded-[2rem] cartoon-box p-8 sm:p-10 text-center">
+<div class="w-32 h-32 mx-auto mb-4 relative">
+<svg viewBox="0 0 160 150" class="w-full h-full overflow-visible">
+<line x1="60" y1="35" x2="35" y2="10" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+<circle cx="35" cy="10" r="7" fill="#FF5D6C" stroke="#1E293B" stroke-width="3.5"/>
+<line x1="100" y1="35" x2="125" y2="10" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+<circle cx="125" cy="10" r="7" fill="#FFD93D" stroke="#1E293B" stroke-width="3.5"/>
+<rect x="20" y="35" width="120" height="90" rx="22" fill="#3B82F6" stroke="#1E293B" stroke-width="5"/>
+<rect x="33" y="48" width="76" height="64" rx="14" fill="#E0F2FE" stroke="#1E293B" stroke-width="4"/>
+<circle cx="56" cy="74" r="5" fill="#1E293B"/>
+<circle cx="86" cy="74" r="5" fill="#1E293B"/>
+<path d="M 63 86 Q 71 95 79 86" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+</svg>
+</div>
+<h2 id="empty-title" class="text-2xl sm:text-3xl font-black text-inkDark mb-2">المكتبة العامة فارغة حالياً</h2>
+<p id="empty-subtitle" class="text-slate-600 font-bold text-base sm:text-lg mb-6 max-w-md mx-auto leading-relaxed">
+الصق رابط قناة YouTube وسنضيف كل فيديوهاتها تلقائياً.
+</p>
+<button onclick="openParentGate()" class="cartoon-btn bg-grassGreen hover:bg-green-400 text-inkDark px-7 py-3.5 rounded-2xl font-black text-lg inline-flex items-center gap-2.5">
+<i class="ph-fill ph-plus-circle text-2xl"></i>
+<span id="empty-add-btn">إضافة قناة</span>
+</button>
+</div>
+</main>
+<footer class="relative z-20 mt-10 pb-6 pt-4 text-center px-4">
+<div class="inline-block bg-white/90 backdrop-blur-sm px-6 py-2.5 rounded-full border-3 border-inkDark shadow-[0_4px_0_#1E293B]">
+<p class="font-black text-inkDark text-sm sm:text-base flex items-center justify-center gap-2">
+<span>🎨</span>
+<span><span class="text-candyBlue font-cartoon">Goodykido</span> • <span id="footer-tagline">عالمك الكارتوني الآمن</span></span>
+<span>🌈</span>
+</p>
+</div>
+</footer>
+<div id="safe-player-modal" class="fixed inset-0 z-50 hidden bg-sky-950/90 backdrop-blur-md flex flex-col">
+<div class="bg-sunYellow border-b-4 border-inkDark px-4 py-3 flex items-center justify-between gap-3 shadow-md">
+<button onclick="closeSafePlayer()" class="cartoon-btn bg-coralRed text-white px-5 py-2.5 rounded-2xl font-black text-base sm:text-lg flex items-center gap-2">
+<i id="player-back-icon" class="ph-bold ph-arrow-right text-2xl"></i>
+<span id="player-back-text">رجوع</span>
+</button>
+<h3 data-user-content id="player-video-title" class="text-inkDark font-black text-base sm:text-2xl truncate max-w-lg text-center bg-white px-4 py-1.5 rounded-2xl border-3 border-inkDark"></h3>
+<button onclick="playNextSafeVideo()" class="cartoon-btn bg-grassGreen text-inkDark px-4 py-2.5 rounded-2xl font-black text-sm sm:text-lg flex items-center gap-2">
+<span id="player-next-text" class="hidden sm:inline">التالي</span>
+<i class="ph-bold ph-skip-forward text-2xl"></i>
+</button>
+</div>
+<div class="flex-1 flex items-center justify-center p-3 sm:p-6 relative">
+<div id="gk-box" class="w-full max-w-5xl aspect-video bg-inkDark rounded-[2rem] overflow-hidden border-6 border-white shadow-[0_12px_0_#1E293B] relative">
+<iframe id="youtube-iframe" class="w-full h-full" referrerpolicy="strict-origin-when-cross-origin" src="" title="Safe Player" frameborder="0" allow="autoplay; encrypted-media" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+<button type="button" id="gk-shield" data-user-content onclick="gkTogglePlay()" class="absolute inset-0 w-full h-full z-10" style="background:transparent;color:#fff;font-size:4rem" aria-label="تشغيل / إيقاف"></button>
+<div data-user-content class="z-10" style="position:absolute;top:8px;inset-inline-end:8px;display:flex;gap:8px">
+<button type="button" id="gk-cc" onclick="gkToggleCaptions()" class="cartoon-btn bg-white text-inkDark rounded-xl font-black text-base" style="padding:6px 12px" aria-label="الترجمة" aria-pressed="false">CC</button>
+<button type="button" id="gk-fs" onclick="gkToggleFullscreen()" class="cartoon-btn bg-white text-inkDark rounded-xl font-black text-base" style="padding:6px 12px" aria-label="ملء الشاشة">⛶</button>
+</div>
+<div id="safe-end-screen" class="hidden absolute inset-0 z-20 bg-sky-500 flex flex-col items-center justify-center p-6 text-center">
+<div class="w-24 h-24 rounded-full bg-sunYellow border-4 border-inkDark shadow-[0_6px_0_#1E293B] flex items-center justify-center text-5xl mb-4 animate-bounce">🏆</div>
+<h2 id="end-title" class="cartoon-text-outline text-4xl sm:text-5xl font-black text-white mb-4">أحسنت يا بطل!</h2>
+<div class="flex flex-wrap justify-center gap-4">
+<button onclick="playNextSafeVideo()" class="cartoon-btn bg-grassGreen text-inkDark px-7 py-4 rounded-2xl font-black text-xl">الفيديو التالي</button>
+<button onclick="closeSafePlayer()" class="cartoon-btn bg-sunYellow text-inkDark px-7 py-4 rounded-2xl font-black text-xl">العودة للقائمة</button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white border-t-4 border-inkDark px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm text-inkDark font-black">
+<div class="flex items-center gap-2"><span>🛡️</span><span id="safe-mode-badge">وضع المشاهدة الآمنة نشط (ممنوع الخروج ليوتيوب)</span></div>
+<button onclick="triggerEndScreen()" id="finish-watch-btn" class="cartoon-btn bg-sunYellow px-4 py-1 rounded-xl text-xs sm:text-sm font-black">انتهيت من المشاهدة ✨</button>
+</div>
+</div>
+<div id="parent-gate-modal" style="z-index:100" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-8 cartoon-box text-center relative">
+<button onclick="closeParentGate()" class="absolute top-4 end-4 w-10 h-10 rounded-xl bg-slate-100 hover:bg-coralRed hover:text-white border-2 border-inkDark flex items-center justify-center font-black transition">
+<i class="ph-bold ph-x text-lg"></i>
+</button>
+<div class="w-16 h-16 bg-sunYellow text-inkDark rounded-2xl border-3 border-inkDark shadow-[0_4px_0_#1E293B] flex items-center justify-center mx-auto mb-4 text-3xl">
+<i class="ph-fill ph-lock-key"></i>
+</div>
+<h3 id="gate-title" class="text-2xl font-black text-inkDark mb-1">بوابة الأهل الذكية</h3>
+<p id="gate-subtitle" class="text-slate-600 font-bold text-sm mb-5">حل مسألة الضرب أو القسمة التالية للمتابعة:</p>
+<div class="bg-sky-100 border-3 border-inkDark rounded-2xl py-3 px-6 mb-4 shadow-[0_4px_0_#1E293B]">
+<span id="math-question" class="text-3xl font-black text-inkDark tracking-wider" dir="ltr">7 × 8 = ?</span>
+</div>
+<input type="number" id="math-answer-input" autocomplete="off" placeholder="؟" class="w-full text-center text-2xl font-black py-3 px-4 rounded-2xl border-3 border-inkDark focus:bg-amber-50 focus:outline-none mb-2">
+<p id="math-error-msg" class="hidden text-coralRed font-black text-sm mb-2">إجابة خاطئة، حاول مرة أخرى!</p>
+<button onclick="verifyParentGate()" id="gate-unlock-btn" class="cartoon-btn w-full bg-grassGreen text-inkDark py-3.5 rounded-2xl font-black text-lg mt-3">فتح القفل 🔓</button>
+</div>
+</div>
+<div id="parent-dashboard-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+<div class="bg-white rounded-[2rem] max-w-3xl w-full max-h-[90vh] flex flex-col cartoon-box overflow-hidden">
+<div class="bg-sunYellow border-b-4 border-inkDark px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-white rounded-xl border-2 border-inkDark flex items-center justify-center text-xl">🎬</div>
+<div>
+<h3 class="text-xl font-black text-inkDark">إدارة الروابط والمحتوى</h3>
+<p class="text-xs text-inkDark/80 font-extrabold">قنوات وفيديوهات يختارها المدير وتظهر لجميع زوار الموقع</p>
+</div>
+</div>
+<button onclick="closeParentDashboard()" class="cartoon-btn bg-coralRed text-white w-10 h-10 rounded-xl flex items-center justify-center"><i class="ph-bold ph-x text-xl"></i></button>
+</div>
+<div class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1 bg-amber-50/40">
+<section class="bg-emerald-50 border-3 border-inkDark rounded-3xl p-5">
+<h4 class="font-black text-lg mb-3">حساب العائلة</h4>
+<button onclick="openAccountModal()" id="header-account-btn" class="cartoon-btn h-11 sm:h-12 px-3 sm:px-3.5 rounded-2xl bg-emerald-300 hover:bg-emerald-200 text-inkDark flex items-center gap-2 font-black text-xs sm:text-sm">
+<i class="ph-fill ph-user-circle text-xl sm:text-2xl"></i>
+<span id="header-account-name">تسجيل الدخول</span>
+</button>
+<p id="parent-account-email" dir="ltr" class="text-sm font-bold mt-3 break-all"></p>
+</section>
+<section class="bg-sky-50 border-3 border-inkDark rounded-3xl p-5">
+<h4 class="font-black text-lg mb-2 flex items-center gap-2"><i class="ph-fill ph-youtube-logo text-coralRed text-2xl"></i><span>إضافة قناة YouTube كاملة</span></h4>
+<p id="publisher-status" role="status" class="text-sm font-bold mb-3">الصق رابط القناة وسنجلب اسمها وكل فيديوهاتها تلقائياً، ثم نتابع الفيديوهات الجديدة.</p>
+<div id="youtube-setup-placeholder" class="mb-4 rounded-2xl border-2 border-amber-400 bg-amber-50 p-4">
+<div id="yt-key-ok" class="hidden flex items-center justify-between gap-3">
+<p class="font-black text-sm">✅ تم ربط YouTube</p>
+<button type="button" onclick="clearYtKey()" class="text-xs font-black underline">تغيير المفتاح</button>
+</div>
+<div id="yt-key-form">
+<p class="font-black text-sm mb-1">ربط الموقع مع YouTube</p>
+<p class="text-xs font-bold mb-2">لإضافة القنوات الكاملة الصق مفتاح YouTube Data API v3. (إضافة الفيديوهات المنفردة تعمل بدون مفتاح.)</p>
+<div class="flex gap-2">
+<input id="yt-api-key" type="password" dir="ltr" autocomplete="off" placeholder="AIza..." class="flex-1 min-w-0 border-3 border-inkDark rounded-2xl px-3 py-2 text-sm font-bold">
+<button type="button" onclick="saveYtKey()" class="cartoon-btn bg-grassGreen px-4 py-2 rounded-2xl font-black text-sm">حفظ</button>
+</div>
+<p class="text-[11px] mt-2 text-slate-600 font-bold">Google Cloud Console ← فعّل YouTube Data API v3 ← Credentials ← Create API key (وقيّده بنطاق موقعك).</p>
+</div>
+</div>
+<label for="new-channel-url" class="block text-sm font-black mb-2">رابط القناة</label>
+<input id="new-channel-url" type="url" dir="ltr" autocomplete="off" placeholder="https://www.youtube.com/@channel" class="w-full border-3 border-inkDark rounded-2xl p-3 mb-2">
+<p id="channel-fetch-status" class="text-xs font-black mb-3 hidden"></p>
+<div id="channel-preview" class="hidden mb-3 flex items-center gap-3 bg-white border-3 border-inkDark rounded-2xl p-3">
+<img id="channel-preview-thumb" alt="" class="w-14 h-14 rounded-full border-2 border-inkDark object-cover bg-sky-100">
+<div class="min-w-0">
+<p id="channel-preview-title" class="font-black text-base truncate"></p>
+<p id="channel-preview-meta" dir="ltr" class="text-xs font-bold text-slate-600 truncate"></p>
+</div>
+</div>
+<div id="channel-options" class="hidden">
+<label class="block text-sm font-black mb-2">لغة القناة</label>
+<div id="channel-lang-chips" class="flex flex-wrap gap-2 mb-1"></div>
+<p id="channel-lang-hint" class="text-[11px] font-bold text-slate-600 mb-3"></p>
+<input type="hidden" id="new-channel-lang" value="">
+<label for="new-channel-category" class="block text-sm font-black mb-2">قسم القناة</label>
+<select id="new-channel-category" class="w-full px-4 py-2.5 rounded-2xl border-3 border-inkDark font-black text-sm bg-white mb-3">
+<option value="songs">🎵 أناشيد وأغاني</option>
+<option value="cartoons" selected>📺 كرتون ومغامرات</option>
+<option value="learning">🚀 تعليم وعلوم</option>
+<option value="stories">📖 قصص وحكايات</option>
+</select>
+</div>
+<button id="publish-channel" type="button" onclick="addChannel()" disabled class="cartoon-btn bg-sunYellow px-5 py-3 rounded-2xl font-black opacity-50">إضافة القناة وكل فيديوهاتها</button>
+<p class="text-[11px] font-bold text-slate-600 mt-2">نتحقق من الفيديوهات الجديدة كل 15 دقيقة أثناء فتح الموقع، ونتجاهل الفيديوهات الخاصة وغير القابلة للتضمين.</p>
+<div id="admin-channels" class="space-y-3 mt-4"></div>
+</section>
+<div class="bg-white border-3 border-inkDark rounded-3xl p-5 shadow-[0_4px_0_#1E293B]">
+<h4 class="font-black text-lg text-inkDark mb-3 flex items-center gap-2">
+<i class="ph-fill ph-plus-circle text-grassDark text-2xl"></i>
+<span>إضافة فيديو من YouTube</span>
+</h4>
+<label class="block text-xs font-black text-slate-600 mb-1">رابط الفيديو</label>
+<input type="url" id="new-video-url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=..." dir="ltr" class="w-full px-4 py-2.5 rounded-2xl border-3 border-inkDark font-bold text-sm focus:bg-sky-50 focus:outline-none mb-2">
+<p id="video-fetch-status" class="text-xs font-black mb-3 hidden"></p>
+<div id="video-preview" class="hidden">
+<div class="flex gap-3 bg-sky-50 border-3 border-inkDark rounded-2xl p-3 mb-3">
+<img id="video-preview-thumb" alt="" class="w-28 aspect-video rounded-xl border-2 border-inkDark object-cover bg-sky-100 shrink-0">
+<div class="min-w-0 flex-1">
+<label class="block text-[11px] font-black text-slate-600">العنوان (تلقائي)</label>
+<input type="text" id="new-video-title" readonly class="w-full bg-transparent font-black text-sm mb-1 truncate">
+<label class="block text-[11px] font-black text-slate-600">القناة (تلقائي)</label>
+<input type="text" id="new-video-channel" readonly class="w-full bg-transparent font-bold text-sm truncate">
+</div>
+</div>
+<label class="block text-xs font-black text-slate-600 mb-2">لغة الفيديو</label>
+<div id="video-lang-chips" class="flex flex-wrap gap-2 mb-1"></div>
+<p id="video-lang-hint" class="text-[11px] font-bold text-slate-600 mb-3"></p>
+<input type="hidden" id="new-video-lang" value="">
+<label class="block text-xs font-black text-slate-600 mb-1">القسم</label>
+<select id="new-video-category" class="w-full px-4 py-2.5 rounded-2xl border-3 border-inkDark font-black text-sm bg-white mb-3">
+<option value="songs">🎵 أناشيد وأغاني</option>
+<option value="cartoons" selected>📺 كرتون ومغامرات</option>
+<option value="learning">🚀 تعليم وعلوم</option>
+<option value="stories">📖 قصص وحكايات</option>
+</select>
+</div>
+<button id="publish-video" type="button" onclick="addCustomVideo()" disabled class="cartoon-btn w-full bg-grassGreen text-inkDark py-3 rounded-2xl font-black text-base flex items-center justify-center gap-2 opacity-50">
+<i class="ph-bold ph-plus text-xl"></i>
+<span>إضافة الفيديو إلى المكتبة</span>
+</button>
+</div>
+<div class="bg-white border-3 border-inkDark rounded-3xl p-5 shadow-[0_4px_0_#1E293B]">
+<h4 class="font-black text-lg text-inkDark mb-3">الفيديوهات المضافة في مكتبتك (<span id="admin-video-count">0</span>)</h4>
+<div id="admin-video-list" class="space-y-2.5 max-h-60 overflow-y-auto"></div>
+</div>
+</div>
+</div>
+</div>
+<div id="account-modal" role="dialog" aria-modal="true" aria-label="حساب العائلة" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="bg-white rounded-[2rem] max-w-lg w-full max-h-[92vh] overflow-y-auto cartoon-box p-6 sm:p-8 relative">
+<button onclick="closeAccountModal()" class="absolute top-4 end-4 w-10 h-10 rounded-xl bg-slate-100 hover:bg-coralRed hover:text-white border-2 border-inkDark flex items-center justify-center font-black transition">
+<i class="ph-bold ph-x text-lg"></i>
+</button>
+<p id="auth-status" role="status" aria-live="polite" class="text-sm font-bold text-slate-700 my-4"></p>
+<div id="auth-step-login" class="text-center">
+<div class="w-16 h-16 bg-candyBlue text-white rounded-2xl border-3 border-inkDark shadow-[0_4px_0_#1E293B] flex items-center justify-center mx-auto mb-4 text-3xl">
+👤
+</div>
+<h3 class="text-2xl font-black text-inkDark mb-1">حساب العائلة في Goodykido</h3>
+<p class="text-slate-600 font-bold text-sm mb-6">سجّل الدخول لإنشاء ملف مخصص لطفلك وحفظ تفضيلاته وسجل مشاهداته</p>
+<div class="space-y-3">
+<button id="google-auth" type="button" onclick="startSocialOnboarding('Google')" class="cartoon-btn w-full bg-white hover:bg-slate-50 text-inkDark py-3.5 px-5 rounded-2xl font-black text-base flex items-center justify-center gap-3">
+<svg class="w-6 h-6" viewBox="0 0 24 24">
+<path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+<path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+<path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+<path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+</svg>
+<span>المتابعة باستخدام Google</span>
+</button>
+</div>
+<div class="flex items-center gap-3 my-5 text-slate-500 font-bold text-sm"><hr class="flex-1">أو بالبريد الإلكتروني<hr class="flex-1"></div>
+<div class="flex gap-2 mb-4" role="group" aria-label="طريقة الدخول">
+<button type="button" onclick="setAuthMode('login')" id="auth-login-tab" aria-pressed="true" class="flex-1 rounded-xl border-2 border-inkDark p-2 font-black bg-sky-100">تسجيل الدخول</button>
+<button type="button" onclick="setAuthMode('signup')" id="auth-signup-tab" aria-pressed="false" class="flex-1 rounded-xl border-2 border-inkDark p-2 font-black">إنشاء حساب</button>
+</div>
+<h4 id="email-auth-title" class="font-black mb-3">تسجيل الدخول بالبريد الإلكتروني</h4>
+<form id="email-auth-form" class="space-y-3 text-start">
+<div id="auth-email-field"><label for="auth-email" class="block font-bold text-sm mb-1">بريد ولي الأمر</label>
+<input id="auth-email" type="email" dir="ltr" autocomplete="email" required class="w-full border-3 border-inkDark rounded-2xl px-4 py-3 focus:outline-candyBlue"></div>
+<div id="auth-password-field"><label for="auth-password" class="block font-bold text-sm mb-1">كلمة المرور</label>
+<input id="auth-password" type="password" dir="ltr" autocomplete="current-password" required class="w-full border-3 border-inkDark rounded-2xl px-4 py-3 focus:outline-candyBlue"></div>
+<p id="auth-signup-help" class="hidden text-xs font-bold text-slate-600">استخدم 10 أحرف على الأقل. نرسل رابط تأكيد إلى بريدك قبل تسجيل الدخول.</p>
+<button id="email-auth-submit" type="submit" class="cartoon-btn w-full bg-grassGreen rounded-2xl py-3 font-black">تسجيل الدخول</button>
+</form>
+<button type="button" id="auth-forgot" onclick="setAuthMode('forgot')" class="mt-4 underline font-bold text-sm text-blue-700">نسيت كلمة المرور؟</button>
+<p class="mt-4 text-xs font-bold text-slate-500">لأولياء الأمور فقط. لا تشارك بيانات الدخول مع طفلك.</p>
+</div>
+<div id="auth-step-onboarding" class="hidden">
+<div class="flex items-center gap-2 mb-4">
+<span id="provider-badge" class="bg-sky-100 text-candyBlue px-3 py-1 rounded-full text-xs font-black border-2 border-inkDark">تم الربط مع Google</span>
+</div>
+<h3 class="text-2xl font-black text-inkDark mb-1">إعداد ملف الطفل (بواسطة ولي الأمر)</h3>
+<p class="text-slate-600 font-bold text-xs mb-5">يرجى إكمال هذه البيانات لتخصيص تجربة المشاهدة ومحرك الاقتراحات:</p>
+<div class="space-y-4">
+<div>
+<label class="block text-sm font-black text-inkDark mb-1">1. اسم الحساب (اسم الطفل) *</label>
+<input type="text" id="profile-child-name" placeholder="مثال: سارة أو أحمد" class="w-full px-4 py-3 rounded-2xl border-3 border-inkDark font-bold text-base focus:bg-amber-50 focus:outline-none">
+</div>
+<div>
+<label class="block text-sm font-black text-inkDark mb-1">2. سنة ميلاد الطفل (لتحديد العمر) *</label>
+<select id="profile-birth-year" class="w-full px-4 py-3 rounded-2xl border-3 border-inkDark font-black text-base bg-white">
+<option value="">اختر سنة الميلاد...</option>
+</select>
+<p id="profile-age-hint" class="text-xs font-bold text-grapePurple mt-2"></p>
+</div>
+<div>
+<label class="block text-sm font-black text-inkDark mb-2">3. نظام عرض المحتوى *</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<label class="cursor-pointer border-3 border-inkDark rounded-2xl p-3 bg-sky-50 flex items-start gap-2.5">
+<input type="radio" name="contentMode" value="smart" checked class="mt-1 w-4 h-4 accent-grapePurple">
+<div>
+<span class="block font-black text-sm text-inkDark">✨ وضع الاقتراح الذكي</span>
+<span class="block text-xs text-slate-600 font-bold">يقترح فيديوهات بناءً على مشاهدات الطفل واهتماماته</span>
+</div>
+</label>
+<label class="cursor-pointer border-3 border-inkDark rounded-2xl p-3 bg-amber-50 flex items-start gap-2.5">
+<input type="radio" name="contentMode" value="custom" class="mt-1 w-4 h-4 accent-coralRed">
+<div>
+<span class="block font-black text-sm text-inkDark">🔒 المحتوى المخصص فقط</span>
+<span class="block text-xs text-slate-600 font-bold">يعرض فقط الأقسام التي يحددها ولي الأمر أدناه</span>
+</div>
+</label>
+</div>
+</div>
+<div>
+<label class="block text-xs font-black text-slate-600 mb-1.5">الأقسام المسموحة لطفلك:</label>
+<div class="grid grid-cols-2 gap-2">
+<label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-inkDark bg-white font-black text-xs cursor-pointer"><input type="checkbox" id="prof-cat-songs" checked class="w-4 h-4 accent-coralRed"><span>🎵 أناشيد وأغاني</span></label>
+<label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-inkDark bg-white font-black text-xs cursor-pointer"><input type="checkbox" id="prof-cat-cartoons" checked class="w-4 h-4 accent-grapePurple"><span>📺 كرتون ومغامرات</span></label>
+<label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-inkDark bg-white font-black text-xs cursor-pointer"><input type="checkbox" id="prof-cat-learning" checked class="w-4 h-4 accent-grassDark"><span>🚀 تعليم وعلوم</span></label>
+<label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-inkDark bg-white font-black text-xs cursor-pointer"><input type="checkbox" id="prof-cat-stories" checked class="w-4 h-4 accent-orangePop"><span>📖 قصص وحكايات</span></label>
+</div>
+</div>
+<button onclick="completeAccountSetup()" class="cartoon-btn w-full bg-grassGreen hover:bg-green-400 text-inkDark py-3.5 rounded-2xl font-black text-lg mt-2">
+حفظ الحساب وبدء المشاهدة 🚀
+</button>
+<button type="button" onclick="logoutAccount()" class="w-full underline text-sm font-bold py-2">تسجيل الخروج</button>
+</div>
+</div>
+<div id="auth-step-profile" class="hidden text-center">
+<div class="w-20 h-20 bg-sunYellow text-inkDark rounded-full border-4 border-inkDark shadow-[0_4px_0_#1E293B] flex items-center justify-center mx-auto mb-3 text-4xl">
+🌟
+</div>
+<h3 data-user-content id="active-prof-name" class="text-2xl font-black text-inkDark"></h3>
+<p id="active-prof-meta" class="text-sm font-bold text-slate-600 mb-4">مواليد 2020 • وضع الاقتراح الذكي</p>
+<div class="bg-sky-50 border-3 border-inkDark rounded-2xl p-4 mb-5 text-right">
+<h4 class="font-black text-sm text-inkDark mb-2">📊 إحصائيات محرك الاقتراحات لهذا الحساب:</h4>
+<p id="prof-watch-stats" class="text-xs font-bold text-slate-700">عدد الفيديوهات المشاهدة: 0 • القسم المفضل: لم يُحدد بعد</p>
+</div>
+<div class="flex gap-3">
+<button onclick="editCurrentAccount()" class="cartoon-btn flex-1 bg-sunYellow text-inkDark py-3 rounded-2xl font-black text-sm">تعديل الإعدادات</button>
+<button onclick="logoutAccount()" class="cartoon-btn flex-1 bg-coralRed text-white py-3 rounded-2xl font-black text-sm">تسجيل الخروج</button>
+</div>
+</div>
+</div>
+</div>
+<script>var __defProp=Object.defineProperty,__getOwnPropSymbols=Object.getOwnPropertySymbols,__hasOwnProp=Object.prototype.hasOwnProperty,__propIsEnum=Object.prototype.propertyIsEnumerable,__defNormalProp=(e,t,n)=>t in e?__defProp(e,t,{enumerable:!0,configurable:!0,writable:!0,value:n}):e[t]=n,__spreadValues=(e,t)=>{for(var n in t||(t={}))__hasOwnProp.call(t,n)&&__defNormalProp(e,n,t[n]);if(__getOwnPropSymbols)for(var n of __getOwnPropSymbols(t))__propIsEnum.call(t,n)&&__defNormalProp(e,n,t[n]);return e};const I18N={ar:{dir:"rtl",badge:"AR",brandSubtitle:"جوديكيدو 🎈",boys:"أولاد",girls:"بنات",catAll:"كل البرامج",catSongs:"أناشيد وأغاني",catCartoons:"كرتون ومغامرات",catLearning:"تعليم وعلوم",catStories:"قصص وحكايات"},en:{dir:"ltr",badge:"EN",brandSubtitle:"Goodykido 🎈",boys:"Boys",girls:"Girls",catAll:"All Shows",catSongs:"Songs",catCartoons:"Cartoons",catLearning:"Learning",catStories:"Stories"},fr:{dir:"ltr",badge:"FR",brandSubtitle:"Goodykido 🎈",boys:"Garçons",girls:"Filles",catAll:"Tout",catSongs:"Chansons",catCartoons:"Dessins",catLearning:"Éducation",catStories:"Histoires"},tr:{dir:"ltr",badge:"TR",brandSubtitle:"Goodykido 🎈",boys:"Erkek",girls:"Kız",catAll:"Tümü",catSongs:"Şarkılar",catCartoons:"Çizgi Film",catLearning:"Eğitim",catStories:"Masallar"},es:{dir:"ltr",badge:"ES",brandSubtitle:"Goodykido 🎈",boys:"Niños",girls:"Niñas",catAll:"Todo",catSongs:"Canciones",catCartoons:"Dibujos",catLearning:"Educación",catStories:"Cuentos"},ckb:{dir:"rtl",badge:"CKB",brandSubtitle:"گودیکیدۆ 🎈",boys:"کوڕان",girls:"کچان",catAll:"هەموو بەرنامەکان",catSongs:"سروود و گۆرانی",catCartoons:"کارتۆن و سەرکێشی",catLearning:"فێرکاری و زانست",catStories:"چیرۆک و حکایەت"}},LANG_TAGS={ar:{name:"العربية"},en:{name:"English"},fr:{name:"Français"},tr:{name:"Türkçe"},es:{name:"Español"},ckb:{name:"کوردی سۆرانی"}};let videos=[],userProfile=null,authenticatedUser=null;localStorage.removeItem("goodykido_user_profile");let watchHistory=JSON.parse(localStorage.getItem("goodykido_watch_history")||"{}"),currentTheme=localStorage.getItem("goodykido_theme")||"boys",uiLang="ar",showAllLanguages=!0,currentCategory="all",currentPlayingVideo=null,filteredVideosList=[],mathSolution=null,pendingParentAction=null,selectedAuthProvider="Google";document.addEventListener("DOMContentLoaded",()=>{switchTheme(currentTheme,!1),applyTranslations(),updateHeaderAccountUI(),renderVideos(),document.addEventListener("click",e=>{const t=document.getElementById("lang-menu-container"),n=document.getElementById("lang-dropdown-menu");t&&!t.contains(e.target)&&n.classList.add("hidden")})});function switchTheme(e,t=!0){currentTheme=e,localStorage.setItem("goodykido_theme",e);const n=document.body,o=document.getElementById("boys-characters-group"),a=document.getElementById("girls-characters-group"),s=document.getElementById("btn-theme-boys"),c=document.getElementById("btn-theme-girls"),d=document.getElementById("hill-back"),r=document.getElementById("hill-front");e==="girls"?(n.classList.remove("theme-boys"),n.classList.add("theme-girls"),o.classList.add("hidden"),a.classList.remove("hidden"),c.className="px-3 sm:px-4 py-1.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1.5 transition bg-pinkPop text-white border-2 border-inkDark shadow-[0_2px_0_#1E293B]",s.className="px-3 sm:px-4 py-1.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1.5 transition text-inkDark hover:bg-sky-100 border-2 border-transparent",d.setAttribute("fill","#F9A8D4"),r.setAttribute("fill","#F472B6"),t&&showToast("تم تفعيل ثيم البنات السحري! 👑🦄")):(n.classList.remove("theme-girls"),n.classList.add("theme-boys"),a.classList.add("hidden"),o.classList.remove("hidden"),s.className="px-3 sm:px-4 py-1.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1.5 transition bg-candyBlue text-white border-2 border-inkDark shadow-[0_2px_0_#1E293B]",c.className="px-3 sm:px-4 py-1.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1.5 transition text-inkDark hover:bg-pink-100 border-2 border-transparent",d.setAttribute("fill","#86EFAC"),r.setAttribute("fill","#4ADE80"),t&&showToast("تم تفعيل ثيم الأولاد والمغامرات! ⚡🚀"))}function popCharacter(e,t){e.classList.remove("char-sparkle-pop"),e.offsetWidth,e.classList.add("char-sparkle-pop"),showToast(`${t} مرحباً بك في Goodykido!`)}function extractYouTubeId(e){const t=/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/,n=e.match(t);return n&&n[2].length===11?n[2]:null}function openAccountModal(e=!1){if(!e&&!window.accountRecovery&&document.getElementById("parent-dashboard-modal").classList.contains("hidden")){openParentGate(()=>openAccountModal(!0));return}document.getElementById("account-modal").classList.remove("hidden"),window.accountRecovery?(document.getElementById("auth-step-login").classList.remove("hidden"),document.getElementById("auth-step-onboarding").classList.add("hidden"),document.getElementById("auth-step-profile").classList.add("hidden")):userProfile?showProfileView():authenticatedUser?showAccountOnboarding():(document.getElementById("auth-step-login").classList.remove("hidden"),document.getElementById("auth-step-onboarding").classList.add("hidden"),document.getElementById("auth-step-profile").classList.add("hidden"))}function closeAccountModal(){document.getElementById("account-modal").classList.add("hidden")}async function completeAccountSetup(){if(!authenticatedUser||!window.accountAuth)return;const e=document.getElementById("profile-child-name").value.trim(),t=document.getElementById("profile-birth-year").value,n=document.querySelector('input[name="contentMode"]:checked').value;if(!e){showToast("⚠️ يرجى إدخال اسم الحساب (اسم الطفل)");return}if(!t){showToast("⚠️ يرجى تحديد مواليد الطفل");return}const o={subs:subsList(),blocked:blockedList(),provider:selectedAuthProvider,name:e,birthYear:t,mode:n,allowedCats:{songs:document.getElementById("prof-cat-songs").checked,cartoons:document.getElementById("prof-cat-cartoons").checked,learning:document.getElementById("prof-cat-learning").checked,stories:document.getElementById("prof-cat-stories").checked}};try{await window.accountAuth.saveProfile(o),userProfile=o}catch(a){showToast("تعذر حفظ الملف. يرجى المحاولة مرة أخرى.");return}updateHeaderAccountUI(),renderVideos(),closeAccountModal(),showToast(`أهلاً بك يا ${e}! تم حفظ إعدادات الحساب 🌟`)}function showProfileView(){document.getElementById("auth-step-login").classList.add("hidden"),document.getElementById("auth-step-onboarding").classList.add("hidden"),document.getElementById("auth-step-profile").classList.remove("hidden"),document.getElementById("active-prof-name").textContent=userProfile.name;const e=userProfile.mode==="smart"?"وضع الاقتراح الذكي ✨":"المحتوى المخصص فقط 🔒";document.getElementById("active-prof-meta").textContent=`مواليد ${userProfile.birthYear} (${userProfile.provider}) • ${e}`;const t=getWatchStatsSummary();document.getElementById("prof-watch-stats").textContent=`إجمالي المشاهدات: ${t.totalWatches} • القسم الأكثر مشاهدة: ${t.topCategoryName}`}function editCurrentAccount(){document.getElementById("profile-child-name").value=userProfile.name,document.getElementById("profile-birth-year").value=userProfile.birthYear,document.querySelector(`input[name="contentMode"][value="${userProfile.mode==="custom"?"custom":"smart"}"]`).checked=!0,["songs","cartoons","learning","stories"].forEach(e=>{var t;document.getElementById("prof-cat-"+e).checked=!!((t=userProfile.allowedCats)!=null&&t[e])}),showAccountOnboarding()}let logoutAllowed=!1;async function logoutAccount(){if(blockedList().length&&!logoutAllowed)return openParentGate(()=>{logoutAllowed=!0,logoutAccount()});logoutAllowed=!1;try{await window.accountAuth.logout(),closeAccountModal(),showToast("تم تسجيل الخروج من الحساب")}catch(e){showToast("تعذر تسجيل الخروج. يرجى المحاولة مرة أخرى.")}}function showAccountOnboarding(){authenticatedUser&&(document.getElementById("provider-badge").textContent=authenticatedUser.email,document.getElementById("auth-step-login").classList.add("hidden"),document.getElementById("auth-step-profile").classList.add("hidden"),document.getElementById("auth-step-onboarding").classList.remove("hidden"))}window.applyAccountSession=function(e){var t;authenticatedUser=e,userProfile=((t=e==null?void 0:e.userMetadata)==null?void 0:t.child_profile)||null,delete document.getElementById("videos-grid").dataset.sig,currentPlayingVideo&&isBlocked(currentPlayingVideo)&&closeSafePlayer(),selectedAuthProvider=(e==null?void 0:e.provider)==="google"?"Google":"Email",updateHeaderAccountUI(),renderVideos()};function updateHeaderAccountUI(){const e=document.getElementById("header-account-name");userProfile?e.textContent=`${userProfile.name} (${userProfile.birthYear})`:e.textContent="تسجيل الدخول"}function recordWatchEvent(e){if(!e)return;const t=userProfile?userProfile.name:"guest";watchHistory[t]||(watchHistory[t]={total:0,categories:{},langs:{},videoCounts:{}});const n=watchHistory[t];n.total+=1,n.categories[e.category]=(n.categories[e.category]||0)+1,n.langs[e.lang]=(n.langs[e.lang]||0)+1,n.videoCounts[e.id]=(n.videoCounts[e.id]||0)+1,localStorage.setItem("goodykido_watch_history",JSON.stringify(watchHistory))}function getWatchStatsSummary(){const e=userProfile?userProfile.name:"guest",t=watchHistory[e];if(!t||t.total===0)return{totalWatches:0,topCategory:null,topCategoryName:"لم يُحدد بعد"};let n=null,o=0;for(const[s,c]of Object.entries(t.categories))c>o&&(o=c,n=s);const a={songs:"أناشيد وأغاني",cartoons:"كرتون ومغامرات",learning:"تعليم وعلوم",stories:"قصص وحكايات"};return{totalWatches:t.total,topCategory:n,topCategoryName:a[n]||n}}function getSmartRecommendations(e){const t=userProfile?userProfile.name:"guest",n=watchHistory[t]||{categories:{},langs:{},videoCounts:{}};return[...e].sort((o,a)=>{const s=(n.categories[o.category]||0)*3+(n.langs[o.lang]||0)*2+(n.videoCounts[o.id]||0);return(n.categories[a.category]||0)*3+(n.langs[a.lang]||0)*2+(n.videoCounts[a.id]||0)-s}).slice(0,3)}const SEARCH_TEXT={ar:["ابحث عن فيديو أو قناة...","لا توجد نتائج. جرّب اسماً آخر."],en:["Search videos or channels...","No results. Try another name."],tr:["Video veya kanal ara...","Sonuç yok. Başka bir ad deneyin."],fr:["Chercher une vidéo ou une chaîne...","Aucun résultat. Essayez un autre nom."],es:["Buscar videos o canales...","Sin resultados. Prueba otro nombre."],ckb:["بەدوای ڤیدیۆ یان کەناڵدا بگەڕێ...","هیچ ئەنجامێک نییە. ناوێکی تر تاقی بکەرەوە."]};function normalizeSearch(e){return String(e||"").normalize("NFD").replace(/[\u0300-\u036f\u064B-\u065F\u0670\u0640]/g,"").toLowerCase().replace(/ı/g,"i").replace(/ة/g,"ه").replace(/[ىی]/g,"ي").replace(/ک/g,"ك")}function searchWords(){return normalizeSearch(document.getElementById("site-search").value).split(/\s+/).filter(Boolean)}function matchesSearch(e,t){const n=normalizeSearch(e);return t.every(o=>n.includes(o))}function onSiteSearch(){var e;window.selectedChannel&&((e=document.querySelector('#public-channels [data-ch=""]'))==null||e.click()),renderVideos()}const SUB_TEXT={ar:["اشتراك","مشترك","حظر الفيديو","حظر القناة","اشتراكاتي","المحظورات","إلغاء الحظر","سجّل الدخول أولاً"],en:["Subscribe","Subscribed","Block video","Block channel","My subscriptions","Blocked","Unblock","Log in first"],tr:["Abone ol","Abone olundu","Videoyu engelle","Kanalı engelle","Aboneliklerim","Engellenenler","Engeli kaldır","Önce giriş yapın"],fr:["S’abonner","Abonné","Bloquer la vidéo","Bloquer la chaîne","Mes abonnements","Bloqués","Débloquer","Connectez-vous d’abord"],es:["Suscribirse","Suscrito","Bloquear video","Bloquear canal","Mis suscripciones","Bloqueados","Desbloquear","Inicia sesión primero"],ckb:["بەشداری","بەشداریت کردووە","بلۆککردنی ڤیدیۆ","بلۆککردنی کەناڵ","بەشدارییەکانم","بلۆککراوەکان","لابردنی بلۆک","سەرەتا بچۆ ژوورەوە"]};let onlySubs=!1;const subText=()=>SUB_TEXT[uiLang]||SUB_TEXT.ar,subsList=()=>(userProfile==null?void 0:userProfile.subs)||[],blockedList=()=>(userProfile==null?void 0:userProfile.blocked)||[],isBlockedKey=e=>blockedList().some(t=>t.k===e),isBlocked=e=>isBlockedKey("v:"+e.id)||!!e.channelId&&isBlockedKey("c:"+e.channelId)||!!e.channel&&blockedList().some(b=>b.k[0]==="c"&&b.n===e.channel);function needLogin(){return userProfile?!1:(showToast(subText()[7]),openAccountModal(),!0)}async function saveLists(e){const t=__spreadValues(__spreadValues({},userProfile),e);try{await window.accountAuth.saveProfile(t)}catch(n){showToast("تعذر حفظ الملف. يرجى المحاولة مرة أخرى.");return}userProfile=t,refreshLists()}function refreshLists(){delete document.getElementById("videos-grid").dataset.sig,renderVideos()}const sameChannel=(a,b)=>!!a.channelId&&a.channelId===b.channelId||!!a.channel&&a.channel===b.channel,isSubbed=v=>videos.some(x=>sameChannel(v,x)&&subsList().includes(x.channelId)),subCount=()=>new Set(videos.filter(isSubbed).map(v=>v.channel||v.channelId)).size;function toggleSub(e){if(needLogin())return;const v=videos.find(a=>a.id===e);if(!v||!v.channelId)return;const ids=[...new Set(videos.filter(x=>sameChannel(v,x)).map(x=>x.channelId).filter(Boolean))],rest=subsList().filter(a=>!ids.includes(a));saveLists({subs:isSubbed(v)?rest:[...rest,...ids]})}function blockItem(e,t){if(needLogin())return;const n=videos.find(a=>a.id===e);if(!n)return;const o=t==="c"?{k:"c:"+n.channelId,n:n.channel}:{k:"v:"+n.id,n:n.title};openParentGate(()=>saveLists({blocked:[...blockedList().filter(a=>a.k!==o.k),o],subs:subsList().filter(a=>"c:"+a!==o.k)}))}function unblockItem(e){var t;const n=(t=blockedList()[e])==null?void 0:t.k;openParentGate(()=>saveLists({blocked:blockedList().filter(o=>o.k!==n)}))}function cardActions(e){const t=subText(),n="cartoon-btn px-2 py-1 rounded-xl font-black text-xs",o=s=>`onclick="event.stopPropagation(); ${s}"`,a=isSubbed(e);return`<div data-user-content class="flex flex-wrap gap-2 mt-3">
+                ${e.channelId?`<button type="button" ${o(`toggleSub('${e.id}')`)} class="${n} ${a?"bg-sunYellow":"bg-white"}">🔔 ${t[a?1:0]}</button>`:""}
+                <button type="button" ${o(`blockItem('${e.id}','v')`)} class="${n} bg-white">🚫 ${t[2]}</button>
+                ${e.channelId?`<button type="button" ${o(`blockItem('${e.id}','c')`)} class="${n} bg-white">🚫 ${t[3]}</button>`:""}
+            </div>`}function renderSubBar(){const e=subText(),t=document.getElementById("gk-bar"),n=document.getElementById("gk-blocked"),o=blockedList(),a="cartoon-btn px-3 py-2 rounded-2xl font-black text-sm";userProfile||(onlySubs=!1),o.length||n.classList.add("hidden"),t.innerHTML=userProfile?`<button type="button" onclick="onlySubs = !onlySubs; refreshLists()" class="${a} ${onlySubs?"bg-sunYellow":"bg-white"}">🔔 ${e[4]} (${subCount()})</button>
+                <button type="button" onclick="document.getElementById('gk-blocked').classList.toggle('hidden')" class="${a} bg-white">🚫 ${e[5]} (${o.length})</button>`:"",n.innerHTML=o.map((s,c)=>`<div class="flex items-center justify-between gap-3 mb-2"><span class="font-bold text-sm">${s.k[0]==="c"?"📺":"🎬"} ${escapeHTML(s.n)}</span><button type="button" onclick="unblockItem(${c})" class="${a} bg-white">${e[6]}</button></div>`).join("")}function renderVideos(){var e;const t=searchWords();renderSubBar(),window.selectedChannel&&isBlockedKey("c:"+window.selectedChannel)&&(window.selectedChannel="");const n=SEARCH_TEXT[uiLang]||SEARCH_TEXT.ar;setTimeout(()=>{document.getElementById("site-search").placeholder="🔍 "+n[0]},0),document.querySelectorAll("#public-channels [data-ch]").forEach(l=>{l.style.display=!isBlockedKey("c:"+l.dataset.ch)&&(!t.length||!l.dataset.ch||matchesSearch(l.textContent,t))?"":"none"});const o=document.getElementById("videos-grid"),a=document.getElementById("empty-state"),s=document.getElementById("grid-header-bar"),c=document.getElementById("video-count-badge"),d=document.getElementById("recommended-section"),r=document.getElementById("recommended-grid");if(filteredVideosList=videos.filter(l=>{if(isBlocked(l)||onlySubs&&!isSubbed(l)||userProfile&&userProfile.allowedCats&&!userProfile.allowedCats[l.category])return!1;if(t.length)return(!window.selectedChannel||l.channelId===window.selectedChannel)&&matchesSearch(`${l.title} ${l.channel}`,t);const i=showAllLanguages||l.lang===uiLang,m=(currentCategory==="all"||l.category===currentCategory)&&(!window.selectedChannel||l.channelId===window.selectedChannel);return i&&m}),videos.length===0){o.innerHTML="",s.classList.add("hidden"),d.classList.add("hidden"),a.classList.remove("hidden");return}a.classList.add("hidden"),s.classList.remove("hidden"),c.textContent=`${filteredVideosList.length} فيديو`;const u=!userProfile||userProfile.mode==="smart";if(!t.length&&u&&filteredVideosList.length>0){const l=getSmartRecommendations(filteredVideosList);d.classList.remove("hidden"),r.innerHTML=l.map(i=>buildVideoCardHTML(i,!0)).join("")}else d.classList.add("hidden");if(filteredVideosList.length===0){if((e=window.GK_renderGrid)==null||e.call(window,[]),t.length){o.innerHTML=`<p class="col-span-full bg-white p-8 rounded-3xl cartoon-box text-center font-black">${n[1]}</p>`;return}o.innerHTML='<div class="col-span-full bg-white/90 p-8 rounded-3xl cartoon-box text-center font-black text-lg">لا توجد فيديوهات تطابق هذا القسم أو اللغة حالياً.</div>';return}window.GK_renderGrid?window.GK_renderGrid(filteredVideosList):o.innerHTML=filteredVideosList.map(l=>buildVideoCardHTML(l,!1)).join("")}function buildVideoCardHTML(e,t){const n=LANG_TAGS[e.lang]||LANG_TAGS.ar,o=e.youtubeId?`https://img.youtube.com/vi/${e.youtubeId}/mqdefault.jpg`:null;return`
+                <div onclick="openSafePlayerById('${e.id}')" class="video-card bg-white rounded-3xl overflow-hidden cursor-pointer flex flex-col group">
+                    <div class="relative aspect-video bg-sky-200 overflow-hidden border-b-4 border-inkDark">
+                        ${o?`<img src="${o}" alt="${escapeHTML(e.title)}" width="320" height="180" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${e.youtubeId}/hqdefault.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">`:'<div class="w-full h-full flex items-center justify-center bg-sky-100 text-candyBlue"><i class="ph-fill ph-film-strip text-6xl"></i></div>'}
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-sunYellow text-inkDark flex items-center justify-center border-4 border-inkDark shadow-[0_4px_0_#1E293B] transform group-hover:scale-110 transition">
+                                <i class="ph-fill ph-play text-2xl ml-0.5"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-3 end-3 bg-white px-2.5 py-0.5 rounded-full text-xs font-black border-2 border-inkDark">
+                            ${n.name}
+                        </span>
+                        ${t?'<span class="absolute top-3 start-3 bg-grapePurple text-white px-2.5 py-0.5 rounded-full text-xs font-black border-2 border-inkDark">✨ مقترح</span>':""}
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between bg-white">
+                        <h3 data-user-content class="font-black text-lg text-inkDark leading-snug mb-2 line-clamp-2 group-hover:text-candyBlue transition">${escapeHTML(e.title)}</h3>
+                        <span data-user-content class="text-xs font-black text-slate-600 flex items-center gap-1"><i class="ph-fill ph-television text-candyBlue text-base"></i> ${escapeHTML(e.channel)}</span>
+                        ${cardActions(e)}
+                    </div>
+                </div>
+            `}function openSafePlayerById(e){const t=videos.find(n=>n.id===e);!t||isBlocked(t)||(currentPlayingVideo=t,recordWatchEvent(t),renderVideos(),document.getElementById("player-video-title").textContent=t.title,configurePlayer(t),document.getElementById("safe-end-screen").classList.add("hidden"),document.getElementById("safe-player-modal").classList.remove("hidden"),document.body.style.overflow="hidden",document.body.classList.add("gk-watching"))}function configurePlayer(e,t=0){gkTime=t,document.getElementById("youtube-iframe").src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(e.youtubeId)+"?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&controls=0&disablekb=1&fs=0&enablejsapi=1"+(gkCaptions?"&cc_load_policy=1&cc_lang_pref="+encodeURIComponent(uiLang):"")+(t?"&start="+Math.floor(t):""),gkShield(!1)}var gkPlaying=!1,gkCaptions=!1,gkTime=0;function gkToggleCaptions(){gkCaptions=!gkCaptions;const e=document.getElementById("gk-cc");e.style.background=gkCaptions?"#FFD53D":"",e.setAttribute("aria-pressed",gkCaptions),currentPlayingVideo&&configurePlayer(currentPlayingVideo,gkTime)}function gkExitFullscreen(){document.getElementById("gk-box").classList.remove("gk-full"),document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}async function gkToggleFullscreen(){var e,t;const n=document.getElementById("gk-box");if(document.fullscreenElement||n.classList.contains("gk-full"))return gkExitFullscreen();try{await n.requestFullscreen(),await((t=(e=screen.orientation)==null?void 0:e.lock)==null?void 0:t.call(e,"landscape").catch(()=>{}))}catch(o){n.classList.add("gk-full")}}function gkSend(e){var t;(t=document.getElementById("youtube-iframe").contentWindow)==null||t.postMessage(JSON.stringify(e),"https://www.youtube-nocookie.com")}function gkShield(e){const t=document.getElementById("gk-shield");t.style.background=e?"#1E293B":"transparent",t.textContent=e?"▶":""}function gkTogglePlay(){gkSend({event:"command",func:gkPlaying?"pauseVideo":"playVideo",args:[]}),gkShield(gkPlaying),gkPlaying=!gkPlaying}document.getElementById("youtube-iframe").addEventListener("load",()=>gkSend({event:"listening",id:1,channel:"widget"})),window.addEventListener("message",e=>{var t,n;if(e.source!==document.getElementById("youtube-iframe").contentWindow||typeof e.data!="string")return;let o;try{o=JSON.parse(e.data)}catch(s){return}const a=o.event==="onStateChange"?o.info:(t=o.info)==null?void 0:t.playerState;typeof((n=o.info)==null?void 0:n.currentTime)=="number"&&(gkTime=o.info.currentTime),a===1&&(gkPlaying=!0,gkShield(!1)),a===2&&(gkPlaying=!1,gkShield(!0)),a===0&&(gkPlaying=!1,gkShield(!0),triggerEndScreen())});function closeSafePlayer(){document.body.classList.remove("gk-watching"),gkExitFullscreen(),document.getElementById("youtube-iframe").src="",document.getElementById("safe-player-modal").classList.add("hidden"),document.body.style.overflow=""}function playNextSafeVideo(){if(filteredVideosList.length===0)return;const t=(filteredVideosList.findIndex(n=>n.id===(currentPlayingVideo==null?void 0:currentPlayingVideo.id))+1)%filteredVideosList.length;openSafePlayerById(filteredVideosList[t].id)}function triggerEndScreen(){document.getElementById("youtube-iframe").src="",document.getElementById("safe-end-screen").classList.remove("hidden")}function toggleLangMenu(e){e.stopPropagation(),document.getElementById("lang-dropdown-menu").classList.toggle("hidden")}function selectUILanguage(e){!I18N[e]||e===uiLang||(document.getElementById("lang-dropdown-menu").classList.add("hidden"),openParentGate(()=>{uiLang=e,applyTranslations(),renderVideos(),renderAdminVideoList(),updateHeaderAccountUI(),userProfile&&showProfileView()}))}function toggleShowAllLanguages(){document.getElementById("lang-dropdown-menu").classList.add("hidden"),openParentGate(()=>{showAllLanguages=!showAllLanguages,applyTranslations(),renderVideos()})}function applyTranslations(){var e;const t=I18N[uiLang]||I18N.ar;document.documentElement.lang=uiLang,document.documentElement.dir=t.dir,document.getElementById("current-lang-badge").textContent=showAllLanguages?"ALL":t.badge,document.getElementById("brand-subtitle").textContent=t.brandSubtitle,document.getElementById("label-theme-boys").textContent=t.boys,document.getElementById("label-theme-girls").textContent=t.girls,document.getElementById("cat-label-all").textContent=t.catAll,document.getElementById("cat-label-songs").textContent=t.catSongs,document.getElementById("cat-label-cartoons").textContent=t.catCartoons,document.getElementById("cat-label-learning").textContent=t.catLearning,document.getElementById("cat-label-stories").textContent=t.catStories,document.querySelectorAll(".lang-option").forEach(n=>n.querySelector(".check-icon").classList.toggle("hidden",n.dataset.lang!==uiLang)),document.getElementById("show-all-langs-dot").classList.toggle("bg-grassGreen",showAllLanguages),(e=window.translatePage)==null||e.call(window)}function setCategory(e){currentCategory=e,document.querySelectorAll(".cat-btn").forEach(n=>{const o=n.getAttribute("data-active-bg");n.classList.remove(o,"text-white"),n.classList.add("bg-white","text-inkDark")});const t=document.getElementById(`cat-${e}`);if(t){const n=t.getAttribute("data-active-bg");t.classList.remove("bg-white","text-inkDark"),t.classList.add(n,"text-white")}renderVideos()}function resetFilters(){document.getElementById("site-search").value="",showAllLanguages=!0,setCategory("all"),renderVideos()}function newGateQuestion(){const el=document.getElementById("math-question"),rnd=(min,max)=>min+Math.floor(Math.random()*(max-min+1));let q;do{const a=rnd(3,12),b=rnd(3,9),times=Math.random()<.5;q=times?`${a} × ${b} = ?`:`${a*b} ÷ ${b} = ?`,mathSolution=times?a*b:a}while(q===el.textContent);el.textContent=q}function openParentGate(e=null){pendingParentAction=e||(()=>{renderAdminVideoList(),document.getElementById("parent-account-email").textContent=(authenticatedUser==null?void 0:authenticatedUser.email)||"",document.getElementById("parent-dashboard-modal").classList.remove("hidden")}),newGateQuestion(),document.getElementById("math-answer-input").value="",document.getElementById("math-error-msg").classList.add("hidden"),document.getElementById("parent-gate-modal").classList.remove("hidden"),setTimeout(()=>document.getElementById("math-answer-input").focus(),100)}function closeParentGate(){document.getElementById("parent-gate-modal").classList.add("hidden"),pendingParentAction=null,mathSolution=null}function verifyParentGate(){const e=document.getElementById("math-answer-input").value.trim(),t=Number(e);if(e&&pendingParentAction&&t===mathSolution){const n=pendingParentAction;closeParentGate(),n()}else document.getElementById("math-error-msg").classList.remove("hidden"),pendingParentAction&&newGateQuestion(),document.getElementById("math-answer-input").value=""}document.getElementById("math-answer-input").addEventListener("keypress",e=>{e.key==="Enter"&&verifyParentGate()});function closeParentDashboard(){document.getElementById("parent-dashboard-modal").classList.add("hidden")}function showToast(e){e=window.translateText?window.translateText(e):e;const t=document.getElementById("toast-box");document.getElementById("toast-message").textContent=e,t.classList.remove("hidden"),setTimeout(()=>t.classList.add("hidden"),3e3)}</script>
+<div id="toast-box" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] max-w-[90vw] bg-white border-4 border-inkDark rounded-2xl px-5 py-3 shadow-[0_6px_0_#1E293B] font-black text-sm text-center pointer-events-none"><span id="toast-message"></span></div>
+<script src="/library.js?v=7"></script>
+<script src="/translations.js?v=4"></script>
+<script>(function(){"use strict";const s=e=>document.getElementById(e),a="IntersectionObserver"in window;let i=[],t=0,r=null,c=12;function u(){let e=s("grid-sentinel");return e||(e=document.createElement("div"),e.id="grid-sentinel",e.setAttribute("aria-hidden","true"),e.style.cssText="height:1px;width:100%;pointer-events:none",s("videos-grid").insertAdjacentElement("afterend",e)),e}function f(){if(!a||t>=i.length)return;const e=u();r||(r=new IntersectionObserver(n=>{n.some(o=>o.isIntersecting)&&d()},{rootMargin:"900px 0px"})),r.unobserve(e),r.observe(e)}function h(){const e=s("load-more");e&&e.classList.toggle("hidden",a||t>=i.length)}function d(){if(t>=i.length)return;const e=Math.min(i.length,t+c);s("videos-grid").insertAdjacentHTML("beforeend",i.slice(t,e).map(n=>buildVideoCardHTML(n,!1)).join("")),t=e,h(),requestAnimationFrame(f)}window.GK_renderGrid=function(e){const n=s("videos-grid"),o=(typeof uiLang!="undefined"?uiLang:"")+"#"+e.length+"#"+e.map(g=>g.id+"|"+g.lang).join(","),l=n.firstElementChild;i=e,!(n.dataset.sig===o&&l&&l.classList.contains("video-card"))&&(n.dataset.sig=o,n.innerHTML="",t=0,c=window.innerWidth>=1024?16:12,d())},window.loadMoreVideos=d})();</script>
+<script>(function(){"use strict";const R="goodykido_rec_v2",T={learning:.95,songs:.95,cartoons:.88,stories:.3},H={cartoons:1,stories:.25,songs:.2,learning:.15},u={};for(let e=0;e<=3;e++)u[e]=T;u[4]=u[5]={cartoons:1,stories:.25,songs:.3,learning:.25};for(let e=6;e<=12;e++)u[e]=H;const N={songs:.6,cartoons:.6,learning:.6,stories:.6},I={songs:"🎵 أناشيد وأغاني",cartoons:"📺 كرتون ومغامرات",learning:"🚀 تعليم وعلوم",stories:"📖 قصص وحكايات"},M=["abc","123","nursery","rhyme","baby","colors","colours","shapes","alphabet","lullaby","counting","numbers","أبجد","حروف","ألوان","أرقام","أشكال","تهويدة","renkler","şarkı","sayılar","canciones","colores","chansons","couleurs","ڕەنگ","ژمارە","ئەلفوبێ"],B=["science","experiment","history","space","planet","علوم","تجربة","فضاء","تاريخ","bilim","deney","uzay","ciencia","experimento","expérience","زانست","تاقیکردنەوە"],x={age:{ar:"🧒 مناسب لعمر {n}",en:"🧒 Great for age {n}",fr:"🧒 Pour {n} ans",tr:"🧒 {n} yaş için",es:"🧒 Para {n} años",ckb:"🧒 گونجاو بۆ تەمەنی {n}"},like:{ar:"❤️ يعجب طفلك",en:"❤️ Your child likes this",fr:"❤️ Il/elle aime ça",tr:"❤️ Çocuğunuz seviyor",es:"❤️ Le gusta",ckb:"❤️ منداڵەکەت خۆشی دەوێت"},fresh:{ar:"🆕 جديد",en:"🆕 New",fr:"🆕 Nouveau",tr:"🆕 Yeni",es:"🆕 Nuevo",ckb:"🆕 نوێ"},pick:{ar:"✨ مقترح",en:"✨ Suggested",fr:"✨ Suggéré",tr:"✨ Önerilen",es:"✨ Sugerido",ckb:"✨ پێشنیار"}},b=e=>{const t=Number(e&&e.birthYear);return t?Math.max(0,Math.min(12,new Date().getFullYear()-t)):null},w=e=>e==null?N:u[e]||N,j=()=>typeof uiLang!="undefined"&&uiLang||"ar",h=new Map;let d={};try{d=JSON.parse(localStorage.getItem(R))||{}}catch(e){}const P=()=>typeof authenticatedUser!="undefined"&&authenticatedUser&&authenticatedUser.uid||"guest";function C(){const e=P();return d[e]||(d[e]={total:0,cats:{},channels:{},langs:{},counts:{},recent:[]})}const E=e=>Math.max(0,...Object.values(e))||1;window.recordWatchEvent=function(e){if(!e)return;const t=C();t.total++;const n=(r,a)=>{if(a){for(const g in r)r[g]*=.97;r[a]=(r[a]||0)+1}};n(t.cats,e.category),n(t.langs,e.lang),n(t.channels,e.channelId),t.counts[e.id]=(t.counts[e.id]||0)+1,t.recent=[e.id].concat(t.recent.filter(r=>r!==e.id)).slice(0,40);try{localStorage.setItem(R,JSON.stringify(d))}catch(r){}},window.getWatchStatsSummary=function(){const e=C();if(!e.total)return{totalWatches:0,topCategory:null,topCategoryName:"لم يُحدد بعد"};const t=Object.entries(e.cats).sort((n,r)=>r[1]-n[1])[0];return{totalWatches:e.total,topCategory:t&&t[0],topCategoryName:t?I[t[0]]||t[0]:"لم يُحدد بعد"}};const W=e=>{let t=0;for(let n=0;n<e.length;n++)t=t*31+e.charCodeAt(n)|0;return(t>>>0)/4294967295},D=(e,t)=>t.some(n=>e.indexOf(n)!==-1);window.getSmartRecommendations=function(e){h.clear();const t=C(),n=b(typeof userProfile!="undefined"?userProfile:null),r=w(n),a=Math.min(1,t.total/12)*.55,g=E(t.cats),$=E(t.channels),U=E(t.langs),F=Math.floor(Date.now()/864e5),G=Date.now(),Y=j(),k=e.map(o=>{const s=(t.cats[o.category]||0)/g,i=.6*s+.28*((t.channels[o.channelId]||0)/$)+.12*((t.langs[o.lang]||0)/U);let c=(1-a)*(r[o.category]!=null?r[o.category]:.5)+a*i;const l=String(o.title||"").toLowerCase();n!=null&&(n<=3&&D(l,M)&&(c+=.08),n>=6&&D(l,M)&&(c-=.06));const m=Date.parse(o.publishedAt||o.addedAt||""),f=m&&G-m<60*864e5;f&&(c+=.05);const K=t.counts[o.id]||0;return c-=Math.min(K,3)*.12,t.recent[0]===o.id&&(c-=.2),o.lang===Y&&(c+=.06),c+=W(o.id+F)*.05,{v:o,s:c,catRel:s,pref:i,fresh:f}}),y=[],L={},O={};for(;y.length<6&&k.length;){let o=0,s=-1e9;k.forEach((l,m)=>{const f=l.s-.18*(L[l.v.channelId||l.v.channel]||0)-.08*(O[l.v.category]||0);f>s&&(s=f,o=m)});const i=k.splice(o,1)[0];y.push(i);const c=i.v.channelId||i.v.channel;L[c]=(L[c]||0)+1,O[i.v.category]=(O[i.v.category]||0)+1}return y.forEach(o=>{let s="pick";a>.2&&o.catRel>=.6&&o.pref>.5?s="like":n!=null&&(r[o.v.category]||0)>=.8?s="age":o.fresh&&(s="fresh"),h.set(o.v.id,(x[s][Y]||x[s].ar).replace("{n}",n))}),y.map(o=>o.v)};const _=window.buildVideoCardHTML;typeof _=="function"&&(window.buildVideoCardHTML=function(e,t){const n=_.apply(this,arguments);return t&&h.has(e.id)?n.replace("✨ مقترح",h.get(e.id)):n});function A(e){return e===0?"أقل من سنة":e===1?"سنة واحدة":e===2?"سنتان":e+(e<=10?" سنوات":" سنة")}const p=document.getElementById("profile-birth-year"),S=document.getElementById("profile-age-hint");if(p){const e=new Date().getFullYear();let t='<option value="">اختر سنة الميلاد...</option>';for(let n=0;n<=8;n++)t+=`<option value="${e-n}">${e-n} (${A(n)})</option>`;p.innerHTML=t,p.addEventListener("change",()=>{if(!S)return;const n=b({birthYear:p.value});if(n==null){S.textContent="";return}const r=Object.entries(w(n)).sort((a,g)=>g[1]-a[1]).slice(0,2).map(a=>I[a[0]]);S.textContent=`عمر الطفل: ${A(n)} • سنقترح له أولاً: ${r.join(" ثم ")}`})}window.GK_REC={ageOf:b,priorFor:w}})();</script>
+<script>window.__authReady=!1,window.startSocialOnboarding=function(){var a="خدمة تسجيل الدخول لم تُحمَّل بعد. تحقق من الاتصال ثم أعد تحميل الصفحة.",t=document.getElementById("auth-status");t&&(t.textContent=a,t.className="text-sm font-bold my-4 text-red-600");try{showToast(a)}catch(e){}};</script>
+<script type="module" src="/auth.js?v=4"></script>
+<script>"serviceWorker"in navigator&&window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).then(function(i){document.addEventListener("visibilitychange",function(){document.visibilityState==="visible"&&i.update().catch(function(){})})}).catch(function(i){console.warn("Service Worker registration failed:",i)})});</script>
+<style>img{-webkit-touch-callout:none;-webkit-user-drag:none}</style>
+<script>["click","auxclick"].forEach(e=>document.addEventListener(e,t=>{var a,n;const r=(n=(a=t.target).closest)==null?void 0:n.call(a,"a[href], area[href]");r&&new URL(r.getAttribute("href"),location.href).origin!==location.origin&&t.preventDefault()},!0)),document.addEventListener("contextmenu",e=>{var t,a;(a=(t=e.target).closest)!=null&&a.call(t,"input, textarea")||e.preventDefault()}),document.addEventListener("dragstart",e=>e.preventDefault());</script>
+<script>(function(){var u=document.getElementById("youtube-iframe"),o="",f=0,c=0,e,i,d=!1;function l(){return!document.getElementById("safe-player-modal").classList.contains("hidden")}function a(t){d=t,t&&!i&&navigator.wakeLock?navigator.wakeLock.request("screen").then(function(n){if(!d){n.release();return}i=n,n.addEventListener("release",function(){i=null})}).catch(function(){}):!t&&i&&(i.release(),i=null)}u.addEventListener("load",function(){gkSend({event:"command",func:"addEventListener",args:["onError"],id:1,channel:"widget"})}),window.addEventListener("message",function(t){if(!(t.source!==u.contentWindow||typeof t.data!="string"||!currentPlayingVideo)){var n;try{n=JSON.parse(t.data)}catch(v){return}if(o!==currentPlayingVideo.id&&(o=currentPlayingVideo.id,f=0,clearTimeout(e),e=0),n.event==="onError"){clearTimeout(e),++c<=3?playNextSafeVideo():triggerEndScreen();return}var r=n.event==="onStateChange"?n.info:n.info&&n.info.playerState;typeof r=="number"&&(r!==3&&(clearTimeout(e),e=0),r===1&&(c=0,a(!0)),(r===0||r===2)&&a(!1),r===3&&!e&&(e=setTimeout(function(){e=0,l()&&!document.hidden&&f++<2&&configurePlayer(currentPlayingVideo,gkTime)},15e3)))}});var m=window.closeSafePlayer;window.closeSafePlayer=function(){clearTimeout(e),e=0,c=0,o="",a(!1),m()},document.addEventListener("visibilitychange",function(){!document.hidden&&d&&l()&&a(!0)});var g=window.onSiteSearch,s;window.onSiteSearch=function(){clearTimeout(s),s=setTimeout(g,200)}})();</script>
+<script src="/kidsy.js?v=2"></script>
+<script>(function(){
+var box=document.getElementById("gk-box"),f=document.getElementById("youtube-iframe"),
+H=[360,480,720,1080,1440],net=2,cap=4,speed=null,tested=0,busy=!1,started=!1,stall=0,last=0,good=0;
+var c=navigator.connection;
+function level(m){return m>=20?4:m>=8?3:m>=4?2:m>=1.5?1:0}
+function rate(){
+var l=2;
+if(speed!==null)l=level(speed);
+else if(c&&c.downlink)l=Math.min(3,level(c.downlink));
+if(c&&c.effectiveType==="3g")l=Math.min(l,1);
+if(c&&(c.saveData||/2g/.test(c.effectiveType)))l=0;
+net=l,fit()
+}
+function fit(){
+var h=H[Math.min(net,cap)],w=Math.round(h*16/9),k=Math.min(box.clientWidth/w,box.clientHeight/h);
+k&&(f.style.cssText="position:absolute;left:50%;top:50%;max-width:none;width:"+w+"px;height:"+h+"px;transform:translate(-50%,-50%) scale("+k+")")
+}
+function playing(){return!document.getElementById("safe-player-modal").classList.contains("hidden")}
+async function test(){
+if(busy||!navigator.onLine||playing()||c&&c.saveData)return;
+busy=!0;
+var a=new AbortController,t=setTimeout(function(){a.abort()},6e3),start=0,n=0,t2;
+try{
+var r=await fetch("https://speed.cloudflare.com/__down?bytes=4000000",{cache:"no-store",signal:a.signal});
+if(!r.ok)throw 0;
+start=performance.now(),t2=setTimeout(function(){a.abort()},3e3);
+var rd=r.body.getReader();
+for(;;){var p=await rd.read();if(p.done)break;n+=p.value.length}
+}catch(x){}
+clearTimeout(t),clearTimeout(t2);
+n&&(speed=n*8/Math.max(performance.now()-start,20)/1e3,tested=Date.now(),cap=4);
+busy=!1,rate()
+}
+function down(){var now=Math.min(net,cap);cap=Math.max(0,now-1),good=Date.now()}
+window.addEventListener("message",function(e){
+if(e.source!==f.contentWindow||typeof e.data!="string")return;
+var d;try{d=JSON.parse(e.data)}catch(x){return}
+var s=d.event==="onStateChange"?d.info:d.info&&d.info.playerState;
+if(typeof s!="number")return;
+if(s===3){started&&!stall&&(stall=setTimeout(function(){stall=0,down(),fit()},2500),Date.now()-last<3e4&&(down(),fit()),last=Date.now())}
+else{clearTimeout(stall),stall=0,s===1&&(started=!0,good||(good=Date.now()))}
+});
+setInterval(function(){
+playing()&&started&&!stall&&cap<net&&Date.now()-Math.max(good,last)>6e4&&(cap++,good=Date.now(),fit())
+},1e4);
+function reset(){clearTimeout(stall),stall=0,started=!1,last=0}
+var cp=window.configurePlayer,cl=window.closeSafePlayer;
+window.configurePlayer=function(v,at){reset(),cp(v,at),fit()};
+window.closeSafePlayer=function(){reset(),cl(),Date.now()-tested>3e5&&setTimeout(test,500)};
+window.ResizeObserver?new ResizeObserver(fit).observe(box):window.addEventListener("resize",fit);
+function changed(){speed=null,cap=4,rate(),test()}
+c&&c.addEventListener&&c.addEventListener("change",function(){c.downlink&&Math.abs(Date.now()-tested)>3e4&&changed()});
+window.addEventListener("online",changed);
+rate(),setTimeout(test,1500)
+})();
+</script>
+<style>
+.cartoon-btn,.cartoon-btn:hover,.cartoon-btn:active{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
+.cartoon-btn:hover,.video-card:hover{transform:none}
+.cartoon-btn:hover{box-shadow:0 5px #1e293b}
+@media (hover:hover){.cartoon-btn:hover{transform:translateY(-2px)}.video-card:hover{transform:translateY(-4px)}}
+.video-card{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}
+.cartoon-btn:active{transform:scale(.95);box-shadow:0 2px #1e293b}
+.video-card:active{transform:scale(.98)}
+.char-sparkle-pop{animation:gkPop .45s ease-out!important}
+@keyframes gkPop{50%{transform:scale(1.1)}}
+.gk-ripple{position:fixed;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;pointer-events:none;z-index:9999;background:radial-gradient(circle,rgba(255,255,255,.7),rgba(56,189,248,.45) 55%,transparent 72%)}
+#gk-mic{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;font-size:20px}
+#gk-mic.on{background:#fb7185;box-shadow:0 0 0 5px rgba(251,113,133,.35)}
+#site-search{padding-inline-end:150px}
+#gk-voice-lang{position:absolute;inset-inline-end:54px;top:50%;transform:translateY(-50%);width:90px;height:36px;border:2px solid #1E293B;border-radius:12px;background:#fff;color:#1E293B;font-weight:900;font-size:13px}
+@media (prefers-reduced-motion:reduce){.cartoon-btn,.video-card{transition:none}.char-sparkle-pop{animation:none!important}}
+</style>
+<script>
+(function(){
+var calm=window.matchMedia("(prefers-reduced-motion: reduce)");
+document.addEventListener("click",function(e){
+if(calm.matches||!e.detail||!e.target.closest(".cartoon-btn,.video-card")||!document.body.animate)return;
+var r=document.createElement("span");r.className="gk-ripple";
+r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.body.appendChild(r);
+r.animate([{transform:"scale(.2)",opacity:1},{transform:"scale(1.4)",opacity:0}],{duration:450,easing:"ease-out"}).onfinish=function(){r.remove()};
+},true);
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,input=document.getElementById("site-search");
+if(!SR||!input)return;
+var T={ar:["ar-SA","البحث بالصوت","اسمح باستخدام الميكروفون","لم أسمعك، حاول مرة أخرى","البحث الصوتي غير متاح بهذه اللغة"],
+en:["en-US","Voice search","Please allow the microphone","I didn't hear you, try again","Voice search isn't available in this language"],
+fr:["fr-FR","Recherche vocale","Autorisez le micro","Je n'ai pas entendu, réessayez","Recherche vocale indisponible dans cette langue"],
+tr:["tr-TR","Sesli arama","Mikrofona izin verin","Duyamadım, tekrar deneyin","Bu dilde sesli arama yok"],
+es:["es-ES","Búsqueda por voz","Permite el micrófono","No te oí, inténtalo otra vez","Búsqueda por voz no disponible en este idioma"],
+ckb:["ckb-IQ","گەڕان بە دەنگ","ڕێگە بە مایکرۆفۆن بدە","گوێم لێت نەبوو، دووبارە هەوڵ بدە","گەڕان بە دەنگ بەم زمانە بەردەست نییە"]};
+var text=function(){return T[typeof uiLang!="undefined"&&uiLang]||T.ar},rec=null;
+var box=document.createElement("div");box.style.position="relative";
+input.parentNode.insertBefore(box,input);box.appendChild(input);
+var mic=document.createElement("button");mic.type="button";mic.id="gk-mic";mic.textContent="🎤";box.appendChild(mic);
+var pick=document.createElement("select");pick.id="gk-voice-lang";pick.setAttribute("data-user-content","");pick.setAttribute("aria-label","Voice language / لغة الصوت");
+[["ar","عربي"],["en","English"],["ckb","کوردی"],["tr","Türkçe"],["fr","Français"],["es","Español"]].forEach(function(o){pick.add(new Option(o[1],o[0]))});
+box.appendChild(pick);
+var chosen=null;try{chosen=localStorage.getItem("gk_voice_lang")}catch(err){}
+var sync=function(){pick.value=T[chosen]?chosen:T[uiLang]?uiLang:"ar"};sync();
+pick.onchange=function(){chosen=pick.value;try{localStorage.setItem("gk_voice_lang",chosen)}catch(err){}if(rec)rec.abort()};
+/* until a voice language is picked, follow the site language */
+var apply=window.applyTranslations;if(apply)window.applyTranslations=function(){var out=apply.apply(this,arguments);sync();return out};
+var label=function(){mic.title=text()[1];mic.setAttribute("aria-label",text()[1])};label();mic.onfocus=label;
+mic.onclick=function(){
+if(rec){rec.stop();return}
+label();
+var r=new SR();r.lang=T[pick.value][0];r.interimResults=true;
+r.onresult=function(e){input.value=Array.from(e.results).map(function(x){return x[0].transcript}).join("").replace(/[.?!؟。]+$/,"");onSiteSearch()};
+r.onerror=function(e){if(e.error==="aborted")return;var i=/not-allowed|service-not/.test(e.error)?2:e.error==="language-not-supported"?4:3;showToast(text()[i])};
+r.onend=function(){rec=null;mic.classList.remove("on")};
+try{r.start();rec=r;mic.classList.add("on")}catch(err){showToast(text()[3])}
+};
+})();
+</script>
+<style>
+.video-card{content-visibility:auto;contain-intrinsic-size:auto 280px}
+#cartoon-sky-backdrop .drop-shadow-xl,#cartoon-sky-backdrop .drop-shadow-lg{filter:none!important}
+.gk-scrolling #cartoon-sky-backdrop *{animation-play-state:paused!important}
+</style>
+<script>
+(function(){var t,c=document.documentElement.classList;
+addEventListener("scroll",function(){c.add("gk-scrolling");clearTimeout(t);t=setTimeout(function(){c.remove("gk-scrolling")},200)},{passive:true,capture:true})})();
+</script>
+</body>
+</html>
